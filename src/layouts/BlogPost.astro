@@ -15,11 +15,8 @@ const { data, ...rest } = Astro.props
   image={`/blog/${rest.id}/ogp.png`}
 >
   <div class="mx-auto max-w-3xl">
-    <div class="my-[30px] md:my-[60px]">
-      <FormattedDate
-        date={data.pubDate}
-        className="text-2xl font-bold text-ink"
-      />
+    <div class="my-[30px] text-2xl font-bold text-ink md:my-[60px]">
+      <FormattedDate date={data.pubDate} />
       <a href={`/blog/${rest.id}`}>
         <PageTitle size="post">{data.title}</PageTitle>
       </a>

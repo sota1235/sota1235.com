@@ -89,7 +89,7 @@ All collections are defined with Zod schemas in `src/content/config.ts`.
 | 補足 | `Note` |
 
 - 色はトークン名で書く（`text-ink`、`border-line` など）。色コードや `gray-500` のような既定の色を直接書かない
-- 文字、線、アイコンは `ink`。`accent` はリンクのホバー、現在地、社外記事だけに使い、白地以外には載せない
+- 文字、線、アイコンは `ink`。`accent` はリンクのホバー、現在地、社外記事、OGP画像のサイト名だけに使い、白地以外には載せない
 - `aqua` は `Band` だけで使い、上の文字は `ink` にする
 - `className` でサイズや色を上書きしない。渡すのは余白などの置き場所の調整だけにし、違う見た目が要るならvariantを足す
 - ヘッダーの項目は `Header.astro` の `navItems` に足す

@@ -8,14 +8,15 @@ type Props = {
 
 const { href } = Astro.props
 
-const { pathname } = Astro.url
-const subpath = pathname.match(/[^\/]+/g)
-const isActive = href === pathname || href === '/' + subpath?.[0]
+const pathname = Astro.url.pathname.replace(/(.)\/$/, '$1')
+const isCurrentPage = href === pathname
+const isActive = isCurrentPage || href === '/' + pathname.split('/')[1]
+const ariaCurrent = isCurrentPage ? 'page' : isActive ? 'true' : undefined
 ---
 
 <a
   href={href}
-  aria-current={isActive ? 'page' : undefined}
+  aria-current={ariaCurrent}
   class:list={[
     'flex items-center gap-1.5 px-2 text-2xl font-bold tracking-wide hover:text-accent',
     isActive ? 'text-accent' : 'text-ink',
