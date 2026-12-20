@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a personal website built with Astro, featuring a blog, media listings (podcasts, slides, company blog posts), and biography. The site is deployed to GitHub Pages at https://sota1235.com.
+This is a personal website built with Astro, featuring a blog, media listings (podcasts, slides, company blog posts), and biography. The site is deployed to Cloudflare Workers (static assets) at https://sota1235.com.
 
 ## Development Commands
 
@@ -102,6 +102,14 @@ The CI pipeline (`.github/workflows/ci.yml`) enforces:
 - **Analytics**: Google Analytics via Partytown (offloads to web worker)
 - **Site URL**: https://sota1235.com (configured in astro.config.mjs)
 - **Language**: Japanese (`lang="ja"` in Layout.astro)
+
+## Deployment
+
+Cloudflare Workers Builds deploys `main` with the `cf` CLI. Worker settings are in `cloudflare.config.ts`.
+
+- Build command: `pnpm run build`
+- Deploy command: `npx cf@1.1.0 deploy dist`
+- Non-production branch deploy command: `npx cf@1.1.0 workers versions create dist`
 
 ## Common Development Tasks
 
