@@ -3,6 +3,9 @@ dist/
 # generated types
 .astro/
 
+# cf
+.cloudflare/
+
 # dependencies
 node_modules/
 
