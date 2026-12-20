@@ -1,16 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts'
-import Band from '../components/Band.astro'
 import PageTitle from '../components/PageTitle.astro'
 import Text from '../components/Text.astro'
 ---
 
 <Layout title={SITE_TITLE} description={SITE_DESCRIPTION}>
-  <Band slot="band">
-    <PageTitle size="site">🦒 sota1235.com!</PageTitle>
-  </Band>
-  <div class="mt-10 flex flex-col gap-10 md:mt-15">
+  <PageTitle size="site">🦒 sota1235.com!</PageTitle>
+  <div class="flex flex-col gap-10">
     <div class="flex flex-col gap-3">
       <Text variant="lead">🧑‍💻 Software Engineer</Text>
       <Text>Mainly working on security and web development.</Text>

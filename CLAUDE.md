@@ -79,7 +79,6 @@ All collections are defined with Zod schemas in `src/content/config.ts`.
 | ページの題（1ページに1つ） | `PageTitle`（固定ページは `page`、トップは `site`、記事は `post`） |
 | ページの中を区切る | `SectionTitle` |
 | 一覧を年や種類で分ける | `Label` |
-| 一番見せたい場所を目立たせる（1ページに1か所） | `Band`（`Layout` の `band` スロットに入れる） |
 | 固定ページの文章 | `Text`（`lead` / `body` / `caption`） |
 | 別のページへのリンク | `TextLink`（`inline` / `standalone`） |
 | その場での切り替え | `Button` |
@@ -90,7 +89,6 @@ All collections are defined with Zod schemas in `src/content/config.ts`.
 
 - 色はトークン名で書く（`text-ink`、`border-line` など）。色コードや `gray-500` のような既定の色を直接書かない
 - 文字、線、アイコンは `ink`。`accent` はリンクのホバー、現在地、社外記事、OGP画像のサイト名だけに使い、白地以外には載せない
-- `aqua` は `Band` だけで使い、上の文字は `ink` にする
 - `className` でサイズや色を上書きしない。渡すのは余白などの置き場所の調整だけにし、違う見た目が要るならvariantを足す
 - ヘッダーの項目は `Header.astro` の `navItems` に足す
 - ページ末尾の余白は `Layout` が持つ
