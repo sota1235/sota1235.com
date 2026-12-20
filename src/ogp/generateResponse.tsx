@@ -31,7 +31,7 @@ export async function getOgpResponse({ title }: { title: string }) {
       <p
         style={{
           fontWeight: 700,
-          color: colors.black,
+          color: colors.ink,
           fontSize: '3rem',
         }}
       >
@@ -41,7 +41,7 @@ export async function getOgpResponse({ title }: { title: string }) {
         style={{
           fontWeight: 300,
           fontSize: '2.5rem',
-          color: colors.black_hover,
+          color: colors.accent,
         }}
       >
         sota1235.com

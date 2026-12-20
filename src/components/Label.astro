@@ -1,0 +1,11 @@
+---
+type Props = {
+  as?: 'h2' | 'h3'
+}
+
+const { as: Tag = 'h3' } = Astro.props
+---
+
+<Tag class="inline-block rounded-full bg-ink px-5 py-1.5 text-lg font-bold text-surface md:text-xl">
+  <slot />
+</Tag>

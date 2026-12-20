@@ -1,0 +1,17 @@
+---
+type Props = {
+  size?: 'page' | 'site' | 'post'
+}
+
+const { size = 'page' } = Astro.props
+
+const sizes = {
+  page: 'my-10 text-3xl tracking-[0.08em] md:my-15 md:text-6xl',
+  site: 'my-10 text-3xl md:my-15 md:text-6xl',
+  post: 'mt-5 mb-3 text-3xl hover:text-accent md:mt-7 md:text-4xl',
+}
+---
+
+<h1 class:list={['text-center font-bold text-ink', sizes[size]]}>
+  <slot />
+</h1>

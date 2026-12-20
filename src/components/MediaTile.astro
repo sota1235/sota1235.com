@@ -1,0 +1,30 @@
+---
+type Props = {
+  description: string
+  imageUrl: string
+  link: string
+  ratio?: 'square' | 'wide'
+}
+
+const { link, imageUrl, description, ratio = 'square' } = Astro.props
+
+const ratios = {
+  square: 'min-w-[120px] md:min-w-[160px]',
+  wide: 'min-w-[155px] md:min-w-[213px]',
+}
+---
+
+<a
+  href={link}
+  target="_blank"
+  rel="noopener noreferrer"
+  class:list={[
+    'group relative mb-6 h-[120px] border border-line-strong md:h-[160px]',
+    ratios[ratio],
+  ]}
+>
+  <img class="h-full w-full object-contain" src={imageUrl} alt="" />
+  <div class="absolute inset-0 flex items-center justify-center bg-ink/80 px-2 py-4 text-center text-sm text-surface opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100 md:text-base">
+    {description}
+  </div>
+</a>

@@ -1,4 +1,5 @@
+// src/styles/global.css の同名トークンと値をそろえる
 export const colors = {
-  black: '#154B5F',
-  black_hover: '#0E789F',
+  ink: '#154B5F',
+  accent: '#0E789F',
 } as const

@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = Omit<HTMLAttributes<'button'>, 'class'>
+---
+
+<button
+  type="button"
+  class="border-2 border-line-strong px-4 py-2 text-xl font-bold text-ink hover:bg-accent-soft md:text-2xl"
+  {...Astro.props}
+>
+  <slot />
+</button>

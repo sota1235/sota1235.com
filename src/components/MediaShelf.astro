@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import MediaTile from './MediaTile.astro'
+import SectionTitle from './SectionTitle.astro'
+import TextLink from './TextLink.astro'
+
+type Props = {
+  title: string
+  items: CollectionEntry<'podcasts' | 'slides' | 'other'>[]
+  href: string
+  linkLabel: string
+  ratio?: 'square' | 'wide'
+}
+
+const { title, items, href, linkLabel, ratio } = Astro.props
+---
+
+<SectionTitle>{title}</SectionTitle>
+<div class="flex gap-10 overflow-x-auto">
+  {items.map(({ data }) => (
+    <MediaTile
+      description={`${data.mediaTitle} / ${data.title}`}
+      imageUrl={data.ogpImageUrl}
+      link={data.link}
+      ratio={ratio}
+    />
+  ))}
+</div>
+<div class="mt-2 text-right">
+  <TextLink href={href} variant="standalone" aria-label={linkLabel}>
+    View All &rarr;
+  </TextLink>
+</div>

@@ -66,9 +66,32 @@ All collections are defined with Zod schemas in `src/content/config.ts`.
 
 ### Styling
 
-- Uses Tailwind CSS with custom color scheme (custom black: #154B5F)
+- Uses Tailwind CSS. Design tokens are defined in `@theme` in `src/styles/global.css` (see Design System below)
 - Typography plugin with custom heading sizes
 - Custom Tailwind variants for prose styling (`prose-inline-code`, `prose-code-link`)
+
+### Design System
+
+新しいページや要素は、`src/components/` の部品を組み合わせて作る。
+
+| やりたいこと | 部品 |
+| --- | --- |
+| ページの題（1ページに1つ） | `PageTitle`（固定ページは `page`、トップは `site`、記事は `post`） |
+| ページの中を区切る | `SectionTitle` |
+| 一覧を年や種類で分ける | `Label` |
+| 固定ページの文章 | `Text`（`lead` / `body` / `caption`） |
+| 別のページへのリンク | `TextLink`（`inline` / `standalone`） |
+| その場での切り替え | `Button` |
+| 日付順の一覧 | `PostRow`（`ul` の直下に並べる） |
+| 画像付きで全件を並べる | `MediaRow` |
+| 画像付きで一部だけ紹介する | `MediaShelf`（中身は `MediaTile`） |
+| 補足 | `Note` |
+
+- 色はトークン名で書く（`text-ink`、`border-line` など）。色コードや `gray-500` のような既定の色を直接書かない
+- 文字、線、アイコンは `ink`。`accent` はリンクのホバー、現在地、社外記事、OGP画像のサイト名だけに使い、白地以外には載せない
+- `className` でサイズや色を上書きしない。渡すのは余白などの置き場所の調整だけにし、違う見た目が要るならvariantを足す
+- ヘッダーの項目は `Header.astro` の `navItems` に足す
+- ページ末尾の余白は `Layout` が持つ
 
 ### Markdown Processing
 

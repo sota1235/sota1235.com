@@ -1,9 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro'
-import PageHeaderText from '../components/PageHeaderText.astro'
+import PageTitle from '../components/PageTitle.astro'
 import { getCollection } from 'astro:content'
-import SectionHeaderText from '../components/SectionHeaderText.astro'
-import MediaItem from '../components/MediaItem.astro'
+import MediaShelf from '../components/MediaShelf.astro'
 
 const podcasts = (await getCollection('podcasts'))
   .sort((a, b) => Date.parse(b.data.date) - Date.parse(a.data.date))
@@ -17,67 +16,25 @@ const other = (await getCollection('other'))
 ---
 
 <Layout title="MEDIA" description="Media information of @sota1235">
-  <PageHeaderText>MEDIA</PageHeaderText>
-  <SectionHeaderText>PODCASTS</SectionHeaderText>
-  <div class="flex flex-row justify-start gap-10 overflow-x-auto">
-    {podcasts.map((item) => (
-      <MediaItem
-        title={item.data.title}
-        description={`${item.data.mediaTitle} / ${item.data.title}`}
-        imageUrl={item.data.ogpImageUrl}
-        link={item.data.link}
-      />
-    ))}
-  </div>
-  <div class="mt-2 text-right">
-    <a
-      href="/media/podcasts"
-      aria-label="View all podcasts"
-      class="text-lg font-bold text-black hover:text-black_hover md:text-xl"
-    >
-      View All &rarr;
-    </a>
-  </div>
-  <SectionHeaderText>SLIDES</SectionHeaderText>
-  <div class="flex flex-row justify-start gap-10 overflow-x-auto">
-    {slides.map((item) => (
-      <MediaItem
-        title={item.data.title}
-        description={`${item.data.mediaTitle} / ${item.data.title}`}
-        imageUrl={item.data.ogpImageUrl}
-        link={item.data.link}
-        className="h-[120px] min-w-[155px] md:h-[160px] md:min-w-[213px]"
-      />
-    ))}
-  </div>
-  <div class="mt-2 text-right">
-    <a
-      href="/media/slides"
-      aria-label="View all slides"
-      class="text-lg font-bold text-black hover:text-black_hover md:text-xl"
-    >
-      View All &rarr;
-    </a>
-  </div>
-  <SectionHeaderText>OTHER</SectionHeaderText>
-  <div class="flex flex-row justify-start gap-10 overflow-x-auto">
-    {other.map((item) => (
-      <MediaItem
-        title={item.data.title}
-        description={`${item.data.mediaTitle} / ${item.data.title}`}
-        imageUrl={item.data.ogpImageUrl}
-        link={item.data.link}
-        className="h-[120px] min-w-[155px] md:h-[160px] md:min-w-[213px]"
-      />
-    ))}
-  </div>
-  <div class="mt-2 mb-[200px] text-right">
-    <a
-      href="/media/other"
-      aria-label="View all other media"
-      class="text-lg font-bold text-black hover:text-black_hover md:text-xl"
-    >
-      View All &rarr;
-    </a>
-  </div>
+  <PageTitle>MEDIA</PageTitle>
+  <MediaShelf
+    title="PODCASTS"
+    items={podcasts}
+    href="/media/podcasts"
+    linkLabel="View all podcasts"
+  />
+  <MediaShelf
+    title="SLIDES"
+    items={slides}
+    href="/media/slides"
+    linkLabel="View all slides"
+    ratio="wide"
+  />
+  <MediaShelf
+    title="OTHER"
+    items={other}
+    href="/media/other"
+    linkLabel="View all other media"
+    ratio="wide"
+  />
 </Layout>

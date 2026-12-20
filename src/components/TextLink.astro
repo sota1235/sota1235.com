@@ -1,0 +1,29 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import ExternalLinkIcon from './icons/ExternalLinkIcon.astro'
+import { externalLinkProps, isExternal } from '../utils/link'
+
+type Props = Omit<HTMLAttributes<'a'>, 'class' | 'href'> & {
+  href: string
+  variant?: 'inline' | 'standalone'
+}
+
+const { href, variant = 'inline', ...props } = Astro.props
+
+const variants = {
+  inline: 'underline hover:text-accent',
+  standalone: 'text-lg font-bold text-ink hover:text-accent md:text-xl',
+}
+---
+
+<a
+  href={href}
+  class:list={[variants[variant]]}
+  {...externalLinkProps(href)}
+  {...props}
+>
+  <slot />
+  {isExternal(href) && (
+    <ExternalLinkIcon className="ml-1 inline h-3 w-3 fill-current" />
+  )}
+</a>

@@ -1,7 +1,8 @@
 ---
+import Button from './Button.astro'
 ---
 
-<div class="flex flex-col items-center">
+<div id="toggleImage" class="flex flex-col items-center gap-4">
   <div class="h-64 w-64">
     <img
       id="image_2d"
@@ -17,36 +18,18 @@
     />
   </div>
 
-  <button class="mt-4 border-2 border-black px-4 py-2 text-xl font-bold text-black hover:bg-[#DDF6FF] md:text-2xl">
-    2D
-  </button>
+  <Button>2D</Button>
 </div>
 
 <script>
-  const button = document.querySelector('button')
+  const button = document.querySelector('#toggleImage button')
+  const icon2d = document.getElementById('image_2d')
+  const icon3d = document.getElementById('image_3d')
 
-  function updateButtonText(text: string) {
-    if (button === null) {
-      return
-    }
-
-    button.innerHTML = text
-  }
-
-  const toggleImage = () => {
-    const icon_2d = document.getElementById('image_2d')
-    const icon_3d = document.getElementById('image_3d')
-    const is2D = !icon_2d?.classList.contains('hidden')
-
-    if (is2D) {
-      icon_3d?.classList.remove('hidden')
-      icon_2d?.classList.add('hidden')
-      updateButtonText('3D')
-    } else {
-      icon_2d?.classList.remove('hidden')
-      icon_3d?.classList.add('hidden')
-      updateButtonText('2D')
-    }
-  }
-  button?.addEventListener('click', toggleImage)
+  button?.addEventListener('click', () => {
+    const is2D = !icon2d?.classList.contains('hidden')
+    icon2d?.classList.toggle('hidden', is2D)
+    icon3d?.classList.toggle('hidden', !is2D)
+    button.textContent = is2D ? '3D' : '2D'
+  })
 </script>

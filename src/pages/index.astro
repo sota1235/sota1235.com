@@ -1,22 +1,20 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts'
-import Typography from '../components/Typography.astro'
-import PageHeaderText from '../components/PageHeaderText.astro'
+import PageTitle from '../components/PageTitle.astro'
+import Text from '../components/Text.astro'
 ---
 
 <Layout title={SITE_TITLE} description={SITE_DESCRIPTION}>
-  <PageHeaderText> 🦒 sota1235.com! </PageHeaderText>
-  <div class="mb-10">
-    <Typography> 🧑‍💻 Software Engineer </Typography>
-    <p class="my-3 text-xl text-black md:text-2xl">
-      Mainly working on security and web development.
-    </p>
-  </div>
-  <div class="mb-10">
-    <Typography> 🎧 Music lover </Typography>
-    <p class="my-3 text-xl text-black md:text-2xl">
-      aiko and J-Rock lover, guitar beginner 🎸
-    </p>
+  <PageTitle size="site">🦒 sota1235.com!</PageTitle>
+  <div class="flex flex-col gap-10">
+    <div class="flex flex-col gap-3">
+      <Text variant="lead">🧑‍💻 Software Engineer</Text>
+      <Text>Mainly working on security and web development.</Text>
+    </div>
+    <div class="flex flex-col gap-3">
+      <Text variant="lead">🎧 Music lover</Text>
+      <Text>aiko and J-Rock lover, guitar beginner 🎸</Text>
+    </div>
   </div>
 </Layout>

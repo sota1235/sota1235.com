@@ -1,80 +1,56 @@
 ---
-import HeaderLink from './HeaderLink.astro'
-import ExternalLinkIcon from './icons/ExternalLinkIcon.astro'
+import NavLink from './NavLink.astro'
 import HamburgerIcon from './icons/HamburgerIcon.astro'
+
+const navItems = [
+  { href: '/', label: 'TOP' },
+  { href: '/blog', label: 'BLOG' },
+  { href: '/media', label: 'MEDIA' },
+  { href: '/biography', label: 'BIOGRAPHY' },
+  {
+    href: 'https://sota1235.notion.site/README-sota1235-8457ce326b8f4b86aa1739de42891cdb?pvs=74',
+    label: 'README',
+  },
+]
 ---
 
 <header>
   <nav class="mx-6 py-3 md:m-8 md:py-0">
-    <div class="hidden flex-row justify-end md:flex">
-      <HeaderLink href="/">TOP</HeaderLink>
-      <HeaderLink href="/blog">BLOG</HeaderLink>
-      <HeaderLink href="/media">MEDIA</HeaderLink>
-      <HeaderLink href="/biography">BIOGRAPHY</HeaderLink>
-      <HeaderLink
-        href="https://sota1235.notion.site/README-sota1235-8457ce326b8f4b86aa1739de42891cdb?pvs=74"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="hover:fill-black_hover hover:text-black_hover"
-      >
-        <div class="flex flex-row items-center gap-1.5">
-          <p>README</p>
-          <ExternalLinkIcon className="inline h-4 w-4 fill-black" />
-        </div>
-      </HeaderLink>
+    <div class="hidden justify-end md:flex">
+      {navItems.map(({ href, label }) => (
+        <NavLink href={href}>{label}</NavLink>
+      ))}
     </div>
     <div class="flex flex-col md:hidden">
-      <div class="flex flex-col items-end">
-        <HamburgerIcon
-          id="hamburgerIcon"
-          className="inline h-7 fill-black text-black"
-        />
-      </div>
-      <div
-        id="hamburgerMenu"
-        class="mt-4 hidden flex-col gap-2 border-y-2 py-4"
+      <button
+        id="menuButton"
+        type="button"
+        aria-label="メニュー"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+        class="self-end"
       >
-        <HeaderLink href="/">TOP</HeaderLink>
-        <HeaderLink href="/blog">BLOG</HeaderLink>
-        <HeaderLink href="/media">MEDIA</HeaderLink>
-        <HeaderLink href="/biography">BIOGRAPHY</HeaderLink>
-        <HeaderLink
-          href="https://sota1235.notion.site/README-sota1235-8457ce326b8f4b86aa1739de42891cdb?pvs=74"
-          target="_blank"
-          className="hover:fill-black_hover hover:text-black_hover"
-        >
-          <div class="flex flex-row items-center gap-1.5">
-            <p>README</p>
-            <ExternalLinkIcon className="inline h-4 w-4 fill-black" />
-          </div>
-        </HeaderLink>
+        <HamburgerIcon className="h-7 fill-ink" />
+      </button>
+      <div
+        id="mobileMenu"
+        class="mt-4 hidden flex-col gap-2 border-y-2 border-line-strong py-4"
+      >
+        {navItems.map(({ href, label }) => (
+          <NavLink href={href}>{label}</NavLink>
+        ))}
       </div>
     </div>
   </nav>
 </header>
 <script>
-  const hamburger = document.getElementById('hamburgerIcon')
-  if (hamburger) {
-    hamburger.addEventListener('click', () => {
-      console.log('test')
-      const nav = document.getElementById('hamburgerMenu')
+  const button = document.getElementById('menuButton')
+  const menu = document.getElementById('mobileMenu')
 
-      if (nav === null) {
-        return
-      }
-
-      const isHidden = nav.classList.contains('hidden')
-      const hiddenClass = ['hidden', 'fill-black']
-      const shownClass = ['flex', 'fill-black_hover']
-
-      if (isHidden) {
-        nav.classList.remove(...hiddenClass)
-        nav.classList.add(...shownClass)
-        return
-      }
-
-      nav.classList.add(...hiddenClass)
-      nav.classList.remove(...shownClass)
-    })
-  }
+  button?.addEventListener('click', () => {
+    const isOpen = button.getAttribute('aria-expanded') === 'true'
+    button.setAttribute('aria-expanded', String(!isOpen))
+    menu?.classList.toggle('hidden', isOpen)
+    menu?.classList.toggle('flex', !isOpen)
+  })
 </script>

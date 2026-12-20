@@ -1,0 +1,18 @@
+---
+type Props = {
+  variant?: 'lead' | 'body' | 'caption'
+  className?: string
+}
+
+const { variant = 'body', className } = Astro.props
+
+const variants = {
+  lead: 'text-2xl font-medium text-ink md:text-3xl',
+  body: 'text-xl text-ink md:text-2xl',
+  caption: 'text-sm text-ink-muted',
+}
+---
+
+<p class:list={[variants[variant], className]}>
+  <slot />
+</p>
