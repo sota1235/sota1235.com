@@ -1,25 +1,23 @@
 ---
 import Layout from '../layouts/Layout.astro'
-import PageHeaderText from '../components/PageHeaderText.astro'
+import PageTitle from '../components/PageTitle.astro'
+import Text from '../components/Text.astro'
+import TextLink from '../components/TextLink.astro'
 import ToggleImage from '../components/ToggleImage.astro'
-import Typography from '../components/Typography.astro'
 ---
 
 <Layout title="BIOGRAPHY" description="Biography of @sota1235">
-  <PageHeaderText> BIOGRAPHY </PageHeaderText>
+  <PageTitle>BIOGRAPHY</PageTitle>
   <div class="flex flex-col gap-10 md:flex-row">
     <ToggleImage />
     <div class="flex flex-col gap-3">
-      <Typography className="mb-4"> Sota Sugiura (a.k.a @sota1235) </Typography>
-      <Typography className="text-xl">
-        Software Engineer (Web, Security and Frontend)
-      </Typography>
-      <Typography className="text-xl">
-        Working at{' '}
-        <a href="https://10x.co.jp/" class="underline hover:text-black_hover">
-          10X, inc.
-        </a>
-      </Typography>
+      <Text variant="lead" className="mb-4">
+        Sota Sugiura (a.k.a @sota1235)
+      </Text>
+      <Text>Software Engineer (Web, Security and Frontend)</Text>
+      <Text>
+        Working at <TextLink href="https://10x.co.jp/">10X, inc.</TextLink>
+      </Text>
     </div>
   </div>
 </Layout>

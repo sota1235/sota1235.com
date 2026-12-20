@@ -1,8 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro'
-import PageHeaderText from '../../components/PageHeaderText.astro'
+import PageTitle from '../../components/PageTitle.astro'
 import { getCollection } from 'astro:content'
-import MediaListItem from '../../components/MediaListItem.astro'
+import MediaRow from '../../components/MediaRow.astro'
 
 const slides = (await getCollection('slides')).sort(
   (a, b) => Date.parse(b.data.date) - Date.parse(a.data.date)
@@ -10,10 +10,10 @@ const slides = (await getCollection('slides')).sort(
 ---
 
 <Layout title="SLIDES" description="All slides of @sota1235">
-  <PageHeaderText>SLIDES</PageHeaderText>
-  <div class="mb-[200px]">
+  <PageTitle>SLIDES</PageTitle>
+  <div>
     {slides.map((item) => (
-      <MediaListItem
+      <MediaRow
         title={item.data.title}
         mediaTitle={item.data.mediaTitle}
         imageUrl={item.data.ogpImageUrl}

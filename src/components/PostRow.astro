@@ -1,0 +1,33 @@
+---
+import ExternalLinkIcon from './icons/ExternalLinkIcon.astro'
+import FormattedDate from './FormattedDate.astro'
+import { externalLinkProps } from '../utils/link'
+
+type Props = {
+  href: string
+  title: string
+  date: Date
+  source?: string
+}
+
+const { href, title, date, source } = Astro.props
+---
+
+<li class="border-b-2 border-line-strong py-6 first:border-t-2">
+  <a
+    href={href}
+    class="group flex flex-col text-xl font-bold text-ink md:flex-row md:text-2xl"
+    {...externalLinkProps(href)}
+  >
+    <FormattedDate date={date} className="w-[150px] shrink-0" />
+    <div class="flex min-w-0 flex-col gap-1">
+      <p class="group-hover:text-accent">{title}</p>
+      {source && (
+        <p class="text-lg text-accent md:text-xl">
+          (Post at {source})
+          <ExternalLinkIcon className="inline h-3 w-3 fill-current" />
+        </p>
+      )}
+    </div>
+  </a>
+</li>

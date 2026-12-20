@@ -1,6 +1,6 @@
 ---
 import Layout from './Layout.astro'
-import HeaderText from '../components/HeaderText.astro'
+import PageTitle from '../components/PageTitle.astro'
 import type { CollectionEntry } from 'astro:content'
 import FormattedDate from '../components/FormattedDate.astro'
 
@@ -18,15 +18,13 @@ const { data, ...rest } = Astro.props
     <div class="my-[30px] md:my-[60px]">
       <FormattedDate
         date={data.pubDate}
-        className="text-2xl font-bold text-black"
+        className="text-2xl font-bold text-ink"
       />
       <a href={`/blog/${rest.id}`}>
-        <HeaderText className="mt-5 text-3xl hover:text-black_hover md:mt-7 md:text-4xl">
-          {data.title}
-        </HeaderText>
+        <PageTitle size="post">{data.title}</PageTitle>
       </a>
     </div>
-    <article class="prose prose-sm mb-[200px] max-w-none list-inside md:prose-base prose-h1:my-8 prose-inline-code:mx-1 prose-inline-code:rounded-xs prose-inline-code:bg-gray-200 prose-inline-code:p-0.5 prose-inline-code:text-red-500 prose-inline-code:before:content-none prose-inline-code:after:content-none prose-code-link:decoration-red-500">
+    <article class="prose prose-sm max-w-none list-inside md:prose-base prose-h1:my-8 prose-inline-code:mx-1 prose-inline-code:rounded-xs prose-inline-code:bg-accent-soft prose-inline-code:p-0.5 prose-inline-code:text-ink prose-inline-code:before:content-none prose-inline-code:after:content-none prose-code-link:decoration-ink">
       <slot />
     </article>
   </div>
@@ -35,7 +33,7 @@ const { data, ...rest } = Astro.props
   @reference "../styles/global.css";
 
   .rlb-container {
-    @apply flex flex-col rounded-lg border-[1px] border-gray-200 p-4;
+    @apply flex flex-col rounded-lg border border-line p-4;
   }
 
   .rlb-content {
@@ -47,18 +45,18 @@ const { data, ...rest } = Astro.props
   }
 
   .rlb-title {
-    @apply mb-2 text-base font-bold text-gray-900 hover:text-black_hover hover:underline md:text-lg;
+    @apply mb-2 text-base font-bold text-ink hover:text-accent hover:underline md:text-lg;
   }
 
   .rlb-title-link {
   }
 
   .rlb-description {
-    @apply my-2 line-clamp-3 text-xs text-gray-700 md:text-sm;
+    @apply my-2 line-clamp-3 text-xs text-ink-muted md:text-sm;
   }
 
   .rlb-image {
-    @apply mx-2 h-24 w-24 rounded border-[1px] border-gray-300 object-cover md:h-24 md:w-48;
+    @apply mx-2 h-24 w-24 rounded border border-line object-cover md:h-24 md:w-48;
   }
 
   .rlb-footer {
@@ -69,7 +67,7 @@ const { data, ...rest } = Astro.props
   }
 
   .rlb-footer-link-text {
-    @apply text-xs text-gray-400 hover:underline md:text-sm;
+    @apply text-xs text-ink-muted hover:underline md:text-sm;
   }
 
   .rlb-favicon {
