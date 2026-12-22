@@ -1,9 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import PageTitle from '../components/PageTitle.astro'
+import SectionTitle from '../components/SectionTitle.astro'
+import MediaRow from '../components/MediaRow.astro'
 import Text from '../components/Text.astro'
 import TextLink from '../components/TextLink.astro'
 import ToggleImage from '../components/ToggleImage.astro'
+
+const favoriteSongs = {
+  title: '🦒sota1235を構成する100曲',
+  link: 'https://open.spotify.com/playlist/0qRDCkCm26KMsAxeEBr7qi',
+  imageUrl:
+    'https://mosaic.scdn.co/300/ab67616d00001e0220299dede12d99c717267070ab67616d00001e023f2b2586653e01ec180af909ab67616d00001e02a4596af8e8cba8ce9440e58fab67616d00001e02e1abc3ba4de324f688cb11bb',
+}
 ---
 
 <Layout title="BIOGRAPHY" description="Biography of @sota1235">
@@ -20,4 +29,13 @@ import ToggleImage from '../components/ToggleImage.astro'
       </Text>
     </div>
   </div>
+  <section class="mt-12 border-t-2 border-line-strong md:mt-20">
+    <SectionTitle>FAVORITE SONGS</SectionTitle>
+    <MediaRow
+      title={favoriteSongs.title}
+      mediaTitle="Spotify playlist"
+      imageUrl={favoriteSongs.imageUrl}
+      link={favoriteSongs.link}
+    />
+  </section>
 </Layout>
