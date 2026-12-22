@@ -19,7 +19,7 @@ pnpm run format:check # Check code formatting
 
 ### Quality Checks (Run in CI)
 ```bash
-pnpm run a11y-check   # Run pa11y accessibility checks
+pnpm run a11y-check   # Run Playwright + axe-core accessibility checks (tests/a11y.spec.ts)
 pnpm run lhci         # Run Lighthouse CI performance checks
 pnpm run astro check  # Type-check Astro files
 ```
@@ -41,7 +41,7 @@ The site uses Astro's content collections to manage different content types:
 - **slides** (`src/content/slides/`): JSON files for presentation/talk metadata
 - **other** (`src/content/other/`): Additional media items
 
-All collections are defined with Zod schemas in `src/content/config.ts`.
+All collections are defined with Zod schemas in `src/content.config.ts`.
 
 ### Custom Astro Integration
 
@@ -49,6 +49,7 @@ All collections are defined with Zod schemas in `src/content/config.ts`.
 - Custom integration that runs during `astro:build:start` hook
 - Fetches podcast RSS feeds from Anchor.fm for 言語化.fm and Replay.fm
 - Automatically creates JSON files in `src/content/podcasts/` for new episodes
+- Also fetches 10X company blog posts and creates `src/content/companyBlog/10x-<key>.json` for links not yet present
 - Prevents duplicate files by checking if they exist before writing
 
 **ogp-cache** (`src/integrations/ogp-cache.ts`):
@@ -62,7 +63,7 @@ All collections are defined with Zod schemas in `src/content/config.ts`.
 - **Dynamic routes**: `/blog/[slug]/` renders individual blog posts
 - **OGP images**: `/blog/[slug]/ogp.png.ts` dynamically generates Open Graph images using `@vercel/og`
 - **RSS feed**: `/rss.xml.js` generates RSS feed for blog posts
-- **Main pages**: `/` (home), `/blog` (blog listing), `/media` (podcasts/slides), `/biography`
+- **Main pages**: `/` (home), `/blog` (blog listing), `/media` (overview), `/media/podcasts`, `/media/slides`, `/media/other`, `/biography`
 
 ### Styling
 
@@ -104,24 +105,25 @@ All collections are defined with Zod schemas in `src/content/config.ts`.
 
 Husky + lint-staged runs on commit:
 - Formats files matching `*.{md,json,yml,astro,ts,js,cjs,mjs}`
-- Updates aqua checksums when `aqua.yaml` changes
+
+`aqua-checksums.json` is not updated on commit. The `update-aqua-checksum` workflow updates it on PRs that change `aqua.yaml`.
 
 ### Package Manager
 
-Uses **pnpm** (version 10.24.0 specified in package.json)
+Uses **pnpm** (version pinned by `packageManager` in package.json)
 
 ### Quality Standards
 
 The CI pipeline (`.github/workflows/ci.yml`) enforces:
 1. **Linting**: Prettier formatting check
 2. **Type checking**: `astro check` for type safety
-3. **Accessibility**: pa11y-ci on built site (checks /, /biography, /blog)
+3. **Accessibility**: Playwright + axe-core (WCAG 2.1 AA) on built site (checks /, /biography, /blog)
 4. **Performance**: Lighthouse CI with preset thresholds
 
 ## Key Technical Details
 
 - **TypeScript**: Strict mode enabled (`astro/tsconfigs/strict`)
-- **React**: Used alongside Astro for interactive components (JSX with React 18)
+- **React**: Used alongside Astro for interactive components (JSX with React 19)
 - **Analytics**: Google Analytics via Partytown (offloads to web worker)
 - **Site URL**: https://sota1235.com (configured in astro.config.mjs)
 - **Language**: Japanese (`lang="ja"` in Layout.astro)
@@ -142,6 +144,6 @@ When adding new blog posts:
 - Optional: `updatedDate`, `draft` (defaults to false)
 
 When podcasts or media update:
-- The build process automatically fetches new podcast episodes
+- The build process automatically fetches new podcast episodes and 10X company blog posts
 - Manual JSON files can be added to respective content collection directories
-- Follow the schema defined in `src/content/config.ts`
+- Follow the schema defined in `src/content.config.ts`
