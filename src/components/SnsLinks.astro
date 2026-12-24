@@ -28,7 +28,7 @@ const directions = {
 }
 ---
 
-<ul class:list={['flex', directions[direction]]}>
+<ul aria-label="SNS" class:list={['flex', directions[direction]]}>
   {snsLinks.map(({ href, label, Icon }) => (
     <li>
       <a

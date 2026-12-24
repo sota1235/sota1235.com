@@ -16,7 +16,7 @@ const navItems = [
 ---
 
 <header>
-  <nav class="mx-6 py-3 md:m-8 md:py-0">
+  <nav aria-label="メイン" class="mx-6 py-3 md:m-8 md:py-0">
     <div class="hidden justify-end md:flex">
       {navItems.map(({ href, label }) => (
         <NavLink href={href}>{label}</NavLink>
