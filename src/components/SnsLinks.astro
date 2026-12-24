@@ -1,0 +1,44 @@
+---
+import GitHubIcon from './icons/GitHubIcon.astro'
+import RssIcon from './icons/RssIcon.astro'
+import SpeakerDeckIcon from './icons/SpeakerDeckIcon.astro'
+import XIcon from './icons/XIcon.astro'
+import { externalLinkProps } from '../utils/link'
+
+type Props = {
+  direction?: 'horizontal' | 'vertical'
+}
+
+const { direction = 'horizontal' } = Astro.props
+
+const snsLinks = [
+  { href: 'https://x.com/sota1235', label: 'X', Icon: XIcon },
+  { href: 'https://github.com/sota1235', label: 'GitHub', Icon: GitHubIcon },
+  {
+    href: 'https://speakerdeck.com/sota1235',
+    label: 'Speaker Deck',
+    Icon: SpeakerDeckIcon,
+  },
+  { href: '/rss.xml', label: 'RSS', Icon: RssIcon },
+]
+
+const directions = {
+  horizontal: 'justify-between',
+  vertical: 'flex-col',
+}
+---
+
+<ul class:list={['flex', directions[direction]]}>
+  {snsLinks.map(({ href, label, Icon }) => (
+    <li>
+      <a
+        href={href}
+        aria-label={label}
+        class="flex h-11 w-11 items-center justify-center text-ink hover:text-accent"
+        {...externalLinkProps(href)}
+      >
+        <Icon className="h-5 w-5 fill-current" />
+      </a>
+    </li>
+  ))}
+</ul>
