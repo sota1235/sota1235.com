@@ -1,9 +1,10 @@
-import { getCollection, getEntry } from 'astro:content'
+import { getEntry } from 'astro:content'
 import type { APIRoute, GetStaticPaths } from 'astro'
 import { getOgpResponse } from '../../../ogp/generateResponse.tsx'
+import { getBlogPosts } from '../../../utils/blog'
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const posts = await getCollection('blog')
+  const posts = await getBlogPosts()
   return posts.map((post) => ({ params: { slug: post.id } }))
 }
 

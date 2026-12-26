@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro'
+import PageTitle from '../components/PageTitle.astro'
+import Text from '../components/Text.astro'
+import TextLink from '../components/TextLink.astro'
+---
+
+<Layout title="404 NOT FOUND" description="Page not found">
+  <PageTitle>404 NOT FOUND</PageTitle>
+  <div class="flex flex-col gap-10 text-center">
+    <Text>お探しのページは見つかりませんでした。</Text>
+    <div>
+      <TextLink href="/" variant="standalone">
+        TOPへ戻る
+      </TextLink>
+    </div>
+  </div>
+</Layout>
