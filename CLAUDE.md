@@ -144,6 +144,11 @@ When adding new blog posts:
 - Optional: `updatedDate`, `draft` (defaults to false)
 - Get posts with `getBlogPosts` (`src/utils/blog.ts`), not `getCollection('blog')`, so drafts stay out of production
 
+When drafting blog posts from notes (skills in `.claude/skills/`):
+- `write-article` writes the draft and runs the three read-only checkers: `source-check` (against the notes), `fact-check` (against external sources), `style-check` (against past posts)
+- The style guide is `write-article/references/style-guide.md`. Update it there; `style-check` reads the same file
+- `write-article/scripts/corpus.mjs` collects past posts, including company blogs, into `node_modules/.cache/`. Don't commit company blog text
+
 When podcasts or media update:
 - The build process automatically fetches new podcast episodes and 10X company blog posts
 - Manual JSON files can be added to respective content collection directories
