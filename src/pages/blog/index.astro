@@ -3,15 +3,14 @@ import { getCollection } from 'astro:content'
 import Layout from '../../layouts/Layout.astro'
 import PageTitle from '../../components/PageTitle.astro'
 import PostRow from '../../components/PostRow.astro'
+import { getBlogPosts } from '../../utils/blog'
 
 function asDate(date: string | Date) {
   if (date instanceof Date) return date
   return new Date(date)
 }
 
-const blogPosts = await getCollection('blog', ({ data }) => {
-  return import.meta.env.PROD ? data.draft !== true : true
-})
+const blogPosts = await getBlogPosts()
 const companyBlogPosts = await getCollection('companyBlog')
 const allPosts = [...blogPosts, ...companyBlogPosts]
 const posts = allPosts.sort((a, b) => {

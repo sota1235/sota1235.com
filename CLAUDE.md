@@ -142,6 +142,7 @@ When adding new blog posts:
 - Create `.md` or `.mdx` files in `src/content/blog/`
 - Include required frontmatter: `title`, `description`, `pubDate`
 - Optional: `updatedDate`, `draft` (defaults to false)
+- Get posts with `getBlogPosts` (`src/utils/blog.ts`), not `getCollection('blog')`, so drafts stay out of production
 
 When podcasts or media update:
 - The build process automatically fetches new podcast episodes and 10X company blog posts
