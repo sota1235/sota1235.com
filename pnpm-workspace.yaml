@@ -5,3 +5,12 @@ overrides:
   yaml: '>=2.8.3'
   picomatch: '>=4.0.4'
   vite: 8.4.4
+saveExact: true
+minimumReleaseAgeExclude:
+  - pnpm
+  - qs
+  - fast-xml-parser
+  - lodash
+  - lodash-es
+  - undici
+  - tar-fs
