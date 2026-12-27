@@ -1,0 +1,28 @@
+{
+  "name": "PR TIMES",
+  "role": "Technical Advisory",
+  "website": "https://prtimes.co.jp/",
+  "periods": [
+    {
+      "start": "2019-06",
+      "end": "2020-02",
+      "type": "業務委託"
+    }
+  ],
+  "positions": [
+    {
+      "title": "技術アドバイザリー",
+      "role": "Software Engineer",
+      "start": "2019-06",
+      "end": "2020-02",
+      "description": [
+        "主にBackend領域において技術面でのアドバイザー業務を行いました。月1度の定例とSlackを利用した非同期でのアドバイスを行いました。"
+      ],
+      "points": [
+        "新規サービスのアーキテクチャレビュー",
+        "Laravelを利用する上でのpracticeの共有",
+        "テスト実装やWebアプリケーション実装時のDesignに関する知見の共有・アドバイス"
+      ]
+    }
+  ]
+}

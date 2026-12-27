@@ -1,0 +1,78 @@
+{
+  "name": "メルカリ",
+  "role": "Software Engineer / Tech Lead",
+  "website": "https://about.mercari.com/",
+  "companyBlog": "mercari",
+  "periods": [
+    {
+      "start": "2017-01",
+      "end": "2020-03",
+      "type": "正社員"
+    }
+  ],
+  "positions": [
+    {
+      "title": "メルカリWeb re-architecture Project",
+      "role": "Software Engineer / Tech Lead",
+      "start": "2018-06",
+      "end": "2020-03",
+      "description": [
+        "APIサーバのMicroservicesへの移行に合わせて、Web版メルカリのリアーキテクチャを行うプロジェクトに参画しました。",
+        "アーキテクチャの理想像を考え、現状を分析・整理し、そのギャップをどのように埋めるかのHowとタイムラインを考えるプロセスに約半年かけ、Design Docをアップデートし続けました。",
+        "チームの拡大後は英語での開発業務を行いながら、BackendパートのTech Leadとして技術面でのマネジメントと最終的な意思決定を担いました。"
+      ],
+      "links": [
+        {
+          "title": "Road to migrate JP Web as a microservice（Speaker Deck）",
+          "href": "https://speakerdeck.com/sota1235/road-to-migrate-jp-web-as-a-microservice"
+        }
+      ],
+      "skills": [
+        "PHP",
+        "MySQL",
+        "Node.js",
+        "React.js",
+        "Next.js",
+        "GraphQL",
+        "Golang"
+      ]
+    },
+    {
+      "title": "メルカリチャンネル",
+      "role": "Backend Engineer",
+      "start": "2017-06",
+      "end": "2018-07",
+      "description": [
+        "メルカリアプリ内のライブコマース機能であるメルカリチャンネルを開発し、リリース後も1年近く運用を行いました。現在は機能提供を終了しています。",
+        "主に動画以外のリアルタイム配信機能を設計、実装しました。運用中は開発面でのプロジェクト管理等も必要に応じて行いました。"
+      ],
+      "links": [
+        {
+          "title": "Realtime Messaging with Firebase #phpcon2017（Speaker Deck）",
+          "href": "https://speakerdeck.com/sota1235/realtime-messaging-with-firebase-number-phpcon2017"
+        }
+      ],
+      "skills": ["PHP", "MySQL", "Firebase Realtime Database"]
+    },
+    {
+      "title": "JP版メルカリ Growthチーム",
+      "role": "Backend Engineer",
+      "start": "2017-04",
+      "end": "2017-05",
+      "description": [
+        "日本のメルカリのGMV（流通取引総額）を伸ばすためのプロジェクトに参画していました。"
+      ],
+      "skills": ["PHP", "MySQL"]
+    },
+    {
+      "title": "US版メルカリ 不正対策/help center改善",
+      "role": "Backend Engineer",
+      "start": "2017-01",
+      "end": "2017-03",
+      "description": [
+        "US版メルカリでfraud rateの改善、およびhelp centerの改善に取り組みました。チームは日本に所在しつつ、US現地のチームと必要に応じて連携しながら開発を行いました。"
+      ],
+      "skills": ["PHP", "MySQL"]
+    }
+  ]
+}

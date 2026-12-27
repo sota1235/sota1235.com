@@ -1,0 +1,129 @@
+---
+import { formatPeriod, getJobs, jobPath } from '../utils/jobs'
+
+const jobs = await getJobs()
+
+const toMonths = (yearMonth: string) => {
+  const [year, month] = yearMonth.split('-').map(Number)
+  return year * 12 + month - 1
+}
+
+const now = new Date()
+const currentMonth = now.getFullYear() * 12 + now.getMonth()
+const firstYear = Math.min(
+  ...jobs.flatMap(({ data }) =>
+    data.periods.map(({ start }) => Number(start.slice(0, 4)))
+  )
+)
+const years = Array.from(
+  { length: now.getFullYear() - firstYear + 1 },
+  (_, index) => firstYear + index
+)
+
+const toPercent = (months: number) =>
+  ((months - firstYear * 12) / (years.length * 12)) * 100
+
+const toBar = (period: { start: string; end?: string }) => {
+  const left = toPercent(toMonths(period.start))
+  const right = toPercent(
+    (period.end ? toMonths(period.end) : currentMonth) + 1
+  )
+  return { left, width: right - left }
+}
+
+const barColors = {
+  正社員: 'bg-ink',
+  業務委託: 'bg-surface',
+}
+
+const columns = `grid-template-columns: repeat(${years.length}, minmax(0, 1fr))`
+---
+
+<div class="mb-6 flex gap-6 text-ink" aria-hidden="true">
+  {Object.entries(barColors).map(([type, color]) => (
+    <div class="flex items-center gap-2">
+      <span class:list={['h-4 w-8 border-2 border-line-strong', color]} />
+      {type}
+    </div>
+  ))}
+</div>
+<div
+  class="grid pb-2 text-sm text-ink-muted md:ml-62"
+  style={columns}
+  aria-hidden="true"
+>
+  {years.map((year, index) => (
+    <span class:list={{ 'invisible md:visible': index % 2 === 1 }}>{year}</span>
+  ))}
+</div>
+<div class="relative border-y-2 border-line-strong">
+  <div
+    class="absolute inset-y-0 right-0 left-0 grid border-r border-line md:left-62"
+    style={columns}
+    aria-hidden="true"
+  >
+    {years.map(() => (
+      <span class="border-l border-line" />
+    ))}
+  </div>
+  <ul class="relative">
+    {jobs.map((job) => (
+      <li>
+        <a
+          href={jobPath(job)}
+          class="group grid gap-2 py-4 text-ink hover:bg-accent-soft md:grid-cols-[--spacing(62)_minmax(0,1fr)] md:items-center md:gap-0 md:py-3.5"
+        >
+          <div class="bg-surface group-hover:bg-accent-soft md:pr-4">
+            <p class="text-xl font-bold group-hover:underline">
+              {job.data.name}
+              {job.data.formerName && (
+                <span class="text-sm">（旧{job.data.formerName}）</span>
+              )}
+              <span class="ml-1" aria-hidden="true">
+                &rarr;
+              </span>
+            </p>
+            <p class="text-sm text-ink-muted">{job.data.role}</p>
+            <ul class="flex flex-wrap gap-x-3 text-sm text-ink-muted md:sr-only">
+              {job.data.periods.map((period) => (
+                <li>
+                  {formatPeriod(period)}
+                  <span class="sr-only">{period.type}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div aria-hidden="true">
+            <div class="relative h-6">
+              {job.data.periods.map((period) => {
+                const { left, width } = toBar(period)
+                return (
+                  <span
+                    class:list={[
+                      'absolute inset-y-0 border-2 border-line-strong',
+                      barColors[period.type],
+                    ]}
+                    style={`left: ${left}%; width: ${width}%`}
+                  />
+                )
+              })}
+            </div>
+            <div class="relative mt-1 hidden h-5 text-sm text-ink-muted md:block">
+              {job.data.periods.map((period) => {
+                const { left } = toBar(period)
+                return (
+                  <span
+                    class="absolute bg-surface pr-1 whitespace-nowrap group-hover:bg-accent-soft"
+                    style={left > 80 ? 'right: 0' : `left: ${left}%`}
+                  >
+                    {formatPeriod(period)}
+                  </span>
+                )
+              })}
+            </div>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>

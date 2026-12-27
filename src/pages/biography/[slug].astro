@@ -1,0 +1,118 @@
+---
+import { getCollection } from 'astro:content'
+import Layout from '../../layouts/Layout.astro'
+import JobNav from '../../components/JobNav.astro'
+import JobPosition from '../../components/JobPosition.astro'
+import PageTitle from '../../components/PageTitle.astro'
+import PostRow from '../../components/PostRow.astro'
+import SectionTitle from '../../components/SectionTitle.astro'
+import TextLink from '../../components/TextLink.astro'
+import { formatPeriod, getJobs, jobPath } from '../../utils/jobs'
+
+export async function getStaticPaths() {
+  const jobs = await getJobs()
+  return jobs.map((job, index) => ({
+    params: { slug: job.id },
+    props: { job, previous: jobs[index - 1], next: jobs[index + 1] },
+  }))
+}
+
+const MAX_POSTS = 3
+
+const { job, previous, next } = Astro.props
+const { name, website, periods, positions, companyBlog } = job.data
+
+const posts = companyBlog
+  ? (
+      await getCollection(
+        'companyBlog',
+        ({ data }) => data.company === companyBlog
+      )
+    )
+      .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+      .slice(0, MAX_POSTS)
+  : []
+---
+
+<Layout
+  title={`${name} | BIOGRAPHY`}
+  description={`${name}での@sota1235の経歴`}
+>
+  <div class="my-4 md:mt-0 md:mb-10">
+    <TextLink href="/biography" variant="standalone">
+      &larr; BIOGRAPHY
+    </TextLink>
+  </div>
+  <div class="md:flex md:gap-10">
+    <JobNav currentId={job.id} />
+    <div class="min-w-0 md:flex-1">
+      <div class="my-8 flex flex-col gap-4 md:mt-0 md:mb-12 md:gap-6">
+        <PageTitle size="job">{name}</PageTitle>
+        <dl class="flex flex-col gap-2 text-ink md:flex-row md:gap-14">
+          {[
+            { label: '期間', values: periods.map(formatPeriod) },
+            { label: '雇用形態', values: periods.map(({ type }) => type) },
+          ].map(({ label, values }) => (
+            <div class="flex gap-4 md:flex-col md:gap-1">
+              <dt class="w-20 shrink-0 text-sm leading-7 text-ink-muted md:w-auto md:leading-5">
+                {label}
+              </dt>
+              <dd class="text-lg font-medium md:text-xl">
+                {values.map((value) => (
+                  <span class="block">{value}</span>
+                ))}
+              </dd>
+            </div>
+          ))}
+          <div class="flex gap-4 md:flex-col md:gap-1">
+            <dt class="w-20 shrink-0 text-sm leading-7 text-ink-muted md:w-auto md:leading-5">
+              会社
+            </dt>
+            <dd class="text-lg font-medium md:text-xl">
+              <TextLink href={website}>
+                {new URL(website).hostname.replace(/^www\./, '')}
+              </TextLink>
+            </dd>
+          </div>
+        </dl>
+      </div>
+      <div class="border-b-2 border-line-strong">
+        {positions.map((position) => (
+          <JobPosition {...position} />
+        ))}
+      </div>
+      {posts.length > 0 && (
+        <section class="mt-12 md:mt-20">
+          <SectionTitle>POSTS</SectionTitle>
+          <ul>
+            {posts.map(({ data }) => (
+              <PostRow
+                href={data.link}
+                title={data.title}
+                date={data.pubDate}
+                variant="section"
+              />
+            ))}
+          </ul>
+        </section>
+      )}
+      <nav
+        aria-label="前後の経歴"
+        class="mt-12 flex justify-between gap-4 md:hidden"
+      >
+        {previous && (
+          <TextLink href={jobPath(previous)} variant="standalone">
+            &larr; {previous.data.name}
+          </TextLink>
+        )}
+        {next && (
+          <span class="ml-auto">
+            <TextLink href={jobPath(next)} variant="standalone">
+              {next.data.name} &rarr;
+            </TextLink>
+          </span>
+        )}
+      </nav>
+    </div>
+  </div>
+</Layout>

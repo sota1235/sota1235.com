@@ -1,0 +1,83 @@
+{
+  "name": "10X",
+  "role": "Software Engineer / EM",
+  "website": "https://10x.co.jp/",
+  "companyBlog": "10X",
+  "periods": [
+    {
+      "start": "2021-08",
+      "type": "正社員"
+    }
+  ],
+  "positions": [
+    {
+      "title": "Security Team",
+      "role": "Software Engineer",
+      "start": "2023-06",
+      "description": [
+        "主にProduct Securityの領域におけるサイバーセキュリティの課題を解決するためのSecurity teamで、Software Engineerとして働いています。",
+        "Product領域におけるリスクの洗い出しからそこへの対処と、全般的なリスク低減につながる施策の実行の2軸で活動をしています。"
+      ],
+      "points": [
+        "火消し: 顕在化する可能性の高いリスクや、顕在化したときにダメージが大きいリスクをコントロール下に置く",
+        "中長期での予防: 特定のリスクが発生もしくは再発する可能性を最小限に抑えるための、再現性のある仕組みを構築する"
+      ],
+      "skills": [
+        "Dart",
+        "Flutter",
+        "TypeScript",
+        "GCP",
+        "GitHub Actions",
+        "CircleCI"
+      ]
+    },
+    {
+      "title": "基盤チーム",
+      "role": "Engineering Manager / Team Leader / Software Engineer",
+      "start": "2022-01",
+      "end": "2022-12",
+      "description": [
+        "組織の拡大、プロダクトの成長に合わせて新設されたチームで、Engineering Managerとして9ヶ月間働きました。",
+        "中長期的に会社に必要となる要素をチームメンバーと協議し、SREチーム、Securityチーム、QAチームの前身となるチームを組成しました。"
+      ],
+      "links": [
+        {
+          "title": "10XにおけるEngineering Manager",
+          "href": "https://product.10x.co.jp/entry/2022/12/02/171525"
+        }
+      ],
+      "skills": [
+        "Dart",
+        "Flutter",
+        "GCP",
+        "terraform",
+        "GitHub Actions",
+        "CircleCI"
+      ]
+    },
+    {
+      "title": "Stailer開発",
+      "role": "Software Engineer",
+      "start": "2021-08",
+      "end": "2021-12",
+      "description": [
+        "ネットスーパー・ネットドラッグストアの立ち上げ支援を行うStailerの機能開発を行いました。",
+        "WebやMobile App、API等の領域ごとに責務は別れておらず、必要な場所を必要な時に触りにいくスタイルで開発を行っていました。"
+      ],
+      "links": [
+        {
+          "title": "「Flutter未経験」でも採用された理由は？（エンジニアtype）",
+          "href": "https://type.jp/et/feature/18190/"
+        }
+      ],
+      "skills": [
+        "Dart",
+        "Flutter",
+        "TypeScript",
+        "GCP",
+        "GitHub Actions",
+        "CircleCI"
+      ]
+    }
+  ]
+}

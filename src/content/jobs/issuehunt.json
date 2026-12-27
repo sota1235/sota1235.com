@@ -1,0 +1,42 @@
+{
+  "name": "IssueHunt",
+  "formerName": "maisin.co",
+  "role": "Software Engineer → Advisory",
+  "website": "https://issuehunt.co.jp/",
+  "periods": [
+    {
+      "start": "2025-03",
+      "end": "2026-01",
+      "type": "業務委託"
+    },
+    {
+      "start": "2015-12",
+      "end": "2017-06",
+      "type": "業務委託"
+    }
+  ],
+  "positions": [
+    {
+      "title": "開発アドバイザリー",
+      "role": "Software Engineer / Advisory",
+      "start": "2025-03",
+      "end": "2026-01",
+      "description": ["プロダクト開発全般のアドバイザリー業務を行いました。"],
+      "points": [
+        "プロダクト開発の進め方やロードマップの策定、実現に向けたアクション検討",
+        "開発体制構築の支援",
+        "Product Securityの経験を活かしたセキュリティ面での支援やフォローアップ"
+      ]
+    },
+    {
+      "title": "BoostNoteの開発",
+      "role": "Web Frontend Engineer / Backend Engineer",
+      "start": "2015-12",
+      "end": "2017-06",
+      "description": [
+        "maisin.co（現IssueHunt）で、BoostNoteのデザインリニューアルと若干の機能改修を行いました。",
+        "Web版のBoostNoteのAPI開発では、技術スタックの選択から全ての設計、見積もりまで行いました。"
+      ]
+    }
+  ]
+}

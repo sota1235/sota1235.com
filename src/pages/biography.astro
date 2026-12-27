@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro'
 import PageTitle from '../components/PageTitle.astro'
 import SectionTitle from '../components/SectionTitle.astro'
+import JobTimeline from '../components/JobTimeline.astro'
 import MediaRow from '../components/MediaRow.astro'
 import Text from '../components/Text.astro'
 import TextLink from '../components/TextLink.astro'
@@ -29,6 +30,10 @@ const favoriteSongs = {
       </Text>
     </div>
   </div>
+  <section class="mt-12 border-t-2 border-line-strong md:mt-20">
+    <SectionTitle>JOB HISTORY</SectionTitle>
+    <JobTimeline />
+  </section>
   <section class="mt-12 border-t-2 border-line-strong md:mt-20">
     <SectionTitle>FAVORITE SONGS</SectionTitle>
     <MediaRow

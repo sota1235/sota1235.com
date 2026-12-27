@@ -1,27 +1,44 @@
 ---
 import ExternalLinkIcon from './icons/ExternalLinkIcon.astro'
 import FormattedDate from './FormattedDate.astro'
-import { externalLinkProps } from '../utils/link'
+import { externalLinkProps, isExternal } from '../utils/link'
 
 type Props = {
   href: string
   title: string
   date: Date
   source?: string
+  variant?: 'page' | 'section'
 }
 
-const { href, title, date, source } = Astro.props
+const { href, title, date, source, variant = 'page' } = Astro.props
+
+const variants = {
+  page: { link: 'text-xl md:flex-row md:text-2xl', date: 'w-[150px]' },
+  section: { link: 'text-xl lg:flex-row', date: 'w-44' },
+}
 ---
 
 <li class="border-b-2 border-line-strong py-6 first:border-t-2">
   <a
     href={href}
-    class="group flex flex-col text-xl font-bold text-ink md:flex-row md:text-2xl"
+    class:list={[
+      'group flex flex-col font-bold text-ink',
+      variants[variant].link,
+    ]}
     {...externalLinkProps(href)}
   >
-    <FormattedDate date={date} className="w-[150px] shrink-0" />
+    <FormattedDate
+      date={date}
+      className={`shrink-0 ${variants[variant].date}`}
+    />
     <div class="flex min-w-0 flex-col gap-1">
-      <p class="group-hover:text-accent">{title}</p>
+      <p class="group-hover:text-accent">
+        {title}
+        {isExternal(href) && !source && (
+          <ExternalLinkIcon className="ml-1 inline h-3 w-3 fill-current" />
+        )}
+      </p>
       {source && (
         <p class="text-lg text-accent md:text-xl">
           (Post at {source})

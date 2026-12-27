@@ -1,0 +1,41 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import Text from './Text.astro'
+import TextLink from './TextLink.astro'
+import { formatPeriod } from '../utils/jobs'
+
+type Props = CollectionEntry<'jobs'>['data']['positions'][number]
+
+const { title, role, start, end, description, points, links, skills } =
+  Astro.props
+---
+
+<section class="grid gap-3 border-t-2 border-line-strong py-6 text-ink md:py-10 lg:grid-cols-[--spacing(44)_minmax(0,1fr)] lg:gap-0">
+  <p class="text-lg font-bold lg:text-base lg:leading-9">
+    {formatPeriod({ start, end })}
+  </p>
+  <div class="flex min-w-0 flex-col gap-4">
+    <div class="flex flex-col gap-1">
+      <h2 class="text-2xl font-bold md:text-3xl">{title}</h2>
+      <Text variant="caption">{role}</Text>
+    </div>
+    {description.map((paragraph) => (
+      <Text variant="detail">{paragraph}</Text>
+    ))}
+    {points.length > 0 && (
+      <ul class="flex list-disc flex-col gap-2 pl-6">
+        {points.map((point) => (
+          <li>
+            <Text variant="detail">{point}</Text>
+          </li>
+        ))}
+      </ul>
+    )}
+    {links.map(({ title, href }) => (
+      <Text variant="detail">
+        <TextLink href={href}>{title}</TextLink>
+      </Text>
+    ))}
+    {skills.length > 0 && <Text variant="caption">{skills.join(' / ')}</Text>}
+  </div>
+</section>

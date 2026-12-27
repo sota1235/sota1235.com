@@ -1,6 +1,6 @@
 const { readFileSync } = require('node:fs')
 
-const paths = ['/', '/biography', '/blog']
+const paths = ['/', '/biography', '/biography/10x', '/blog']
 
 module.exports = {
   ci: {
