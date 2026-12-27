@@ -99,8 +99,8 @@ All collections are defined with Zod schemas in `src/content.config.ts`.
 | 補足 | `Note` |
 
 - 色はトークン名で書く（`text-ink`、`border-line` など）。色コードや `gray-500` のような既定の色を直接書かない
-- 文字、線、アイコンは `ink`。`accent` はリンクのホバー、現在地、社外記事、OGP画像のサイト名だけに使い、白地以外には載せない
-- 紺の地のページは `Layout` に `theme="navy"` を渡す。トークンの値が紺の地用に変わるので、部品はそのまま使える。紺の地だけの指定は `navy:` で書く
+- 文字、線、アイコンは `ink`。`accent` はリンクのホバー、現在地、社外記事、OGP画像のサイト名だけに使い、白地か紺の地のページ以外には載せない
+- 紺の地のページは `Layout` に `theme="navy"` を渡す。トークンの値が紺の地用に変わるので、部品はそのまま使える。紺の地だけの指定は `navy:` で書く。`accent` は文字の白と近いので、ホバーと現在地には下線も付ける
 - `className` でサイズや色を上書きしない。渡すのは余白などの置き場所の調整だけにし、違う見た目が要るならvariantを足す
 - ヘッダーの項目は `Header.astro` の `navItems` に、SNSのリンクは `SnsLinks.astro` の `snsLinks` に足す
 - ページ末尾の余白は `Layout` が持つ

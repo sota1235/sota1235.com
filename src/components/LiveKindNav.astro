@@ -23,7 +23,7 @@ const items = [
           href={liveListPath(kind)}
           aria-current={kind === current ? 'true' : undefined}
           class:list={[
-            'flex min-h-11 items-center px-1.5 font-bold underline-offset-6 hover:text-accent md:text-xl',
+            'flex min-h-11 items-center px-1.5 font-bold underline-offset-6 hover:text-accent hover:underline md:text-xl',
             kind === current ? 'text-accent underline' : 'text-ink',
           ]}
         >
