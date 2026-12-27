@@ -24,3 +24,25 @@ export const formatPeriod = ({ start, end }: Period) =>
     .map((yearMonth) => yearMonth?.replace('-', '.') ?? '')
     .join(' – ')
     .trim()
+
+/** 年月を、比べたり引き算したりできる通しの月数にする */
+export const toMonths = (yearMonth: string) => {
+  const [year, month] = yearMonth.split('-').map(Number)
+  return year * 12 + month - 1
+}
+
+const now = new Date()
+export const currentMonth = now.getFullYear() * 12 + now.getMonth()
+
+/** 最初の仕事を始めた年から今年まで */
+export const timelineYears = (jobs: Job[]) => {
+  const firstYear = Math.min(
+    ...jobs.flatMap(({ data }) =>
+      data.periods.map(({ start }) => Number(start.slice(0, 4)))
+    )
+  )
+  return Array.from(
+    { length: now.getFullYear() - firstYear + 1 },
+    (_, index) => firstYear + index
+  )
+}

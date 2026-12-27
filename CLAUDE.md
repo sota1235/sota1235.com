@@ -88,7 +88,7 @@ All collections are defined with Zod schemas in `src/content.config.ts`.
 | 日付順の一覧 | `PostRow`（`ul` の直下に並べる。幅の狭い節の中では `section`） |
 | 画像付きで全件を並べる | `MediaRow` |
 | 画像付きで一部だけ紹介する | `MediaShelf`（中身は `MediaTile`） |
-| 経歴の一覧（期間の帯） | `JobTimeline` |
+| 経歴の一覧（期間の帯） | `JobTimeline`（スマホでは中で `JobTimelineVertical` に切り替わる） |
 | 経歴の詳細ページの会社の切り替え | `JobNav` |
 | 経歴の詳細ページの仕事1件 | `JobPosition` |
 | 補足 | `Note` |
