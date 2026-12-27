@@ -106,7 +106,7 @@ const lives = defineCollection({
       // 出演者を書かない公演で、ジャケットに載せる短い名前
       shortTitle: z.string().optional(),
       venue: z.string().optional(),
-      // 公演名がまだ確かめられていないもの。ページには出さない
+      // 公演名をまだ確かめていない印。公演名はそのまま表示する
       needsCheck: z.boolean().default(false),
     })
     .refine(({ title, artists }) => title || artists.length > 0, {
