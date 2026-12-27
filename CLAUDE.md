@@ -40,6 +40,7 @@ The site uses Astro's content collections to manage different content types:
 - **podcasts** (`src/content/podcasts/`): JSON files for podcast episodes (言語化.fm, Replay.fm)
 - **slides** (`src/content/slides/`): JSON files for presentation/talk metadata
 - **other** (`src/content/other/`): Additional media items
+- **jobs** (`src/content/jobs/`): JSON files for job history, one file per company. The file name becomes the URL (`/biography/<id>/`)
 
 All collections are defined with Zod schemas in `src/content.config.ts`.
 
@@ -61,6 +62,7 @@ All collections are defined with Zod schemas in `src/content.config.ts`.
 ### Page Structure
 
 - **Dynamic routes**: `/blog/[slug]/` renders individual blog posts
+- **Job history**: `/biography/[slug]/` renders each company from the `jobs` collection. `/biography` shows them as a timeline
 - **OGP images**: `/blog/[slug]/ogp.png.ts` dynamically generates Open Graph images using `@vercel/og`
 - **RSS feed**: `/rss.xml.js` generates RSS feed for blog posts
 - **Main pages**: `/` (home), `/blog` (blog listing), `/media` (overview), `/media/podcasts`, `/media/slides`, `/media/other`, `/biography`
@@ -77,15 +79,18 @@ All collections are defined with Zod schemas in `src/content.config.ts`.
 
 | やりたいこと | 部品 |
 | --- | --- |
-| ページの題（1ページに1つ） | `PageTitle`（固定ページは `page`、トップは `site`、記事は `post`） |
+| ページの題（1ページに1つ） | `PageTitle`（固定ページは `page`、トップは `site`、記事は `post`、経歴の詳細は `job`） |
 | ページの中を区切る | `SectionTitle` |
 | 一覧を年や種類で分ける | `Label` |
-| 固定ページの文章 | `Text`（`lead` / `body` / `caption`） |
+| 固定ページの文章 | `Text`（`lead` / `body` / `detail` / `caption`）。長い文章は `detail` |
 | 別のページへのリンク | `TextLink`（`inline` / `standalone`） |
 | その場での切り替え | `Button` |
-| 日付順の一覧 | `PostRow`（`ul` の直下に並べる） |
+| 日付順の一覧 | `PostRow`（`ul` の直下に並べる。幅の狭い節の中では `section`） |
 | 画像付きで全件を並べる | `MediaRow` |
 | 画像付きで一部だけ紹介する | `MediaShelf`（中身は `MediaTile`） |
+| 経歴の一覧（期間の帯） | `JobTimeline`（スマホでは中で `JobTimelineVertical` に切り替わる） |
+| 経歴の詳細ページの会社の切り替え | `JobNav` |
+| 経歴の詳細ページの仕事1件 | `JobPosition` |
 | 補足 | `Note` |
 
 - 色はトークン名で書く（`text-ink`、`border-line` など）。色コードや `gray-500` のような既定の色を直接書かない
@@ -117,7 +122,7 @@ Uses **pnpm** (version pinned by `packageManager` in package.json)
 The CI pipeline (`.github/workflows/ci.yml`) enforces:
 1. **Linting**: Prettier formatting check
 2. **Type checking**: `astro check` for type safety
-3. **Accessibility**: Playwright + axe-core (WCAG 2.1 AA) on built site (checks /, /biography, /blog)
+3. **Accessibility**: Playwright + axe-core (WCAG 2.1 AA) on built site (checks /, /biography, /biography/10x, /blog)
 4. **Performance**: Lighthouse CI with preset thresholds
 
 ## Key Technical Details

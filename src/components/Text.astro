@@ -1,6 +1,6 @@
 ---
 type Props = {
-  variant?: 'lead' | 'body' | 'caption'
+  variant?: 'lead' | 'body' | 'detail' | 'caption'
   className?: string
 }
 
@@ -9,6 +9,7 @@ const { variant = 'body', className } = Astro.props
 const variants = {
   lead: 'text-2xl font-medium text-ink md:text-3xl',
   body: 'text-xl text-ink md:text-2xl',
+  detail: 'text-base leading-7 text-ink md:text-lg md:leading-8',
   caption: 'text-sm text-ink-muted',
 }
 ---

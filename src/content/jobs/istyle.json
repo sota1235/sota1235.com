@@ -1,0 +1,32 @@
+{
+  "name": "アイスタイル",
+  "role": "Backend Engineer",
+  "website": "https://www.istyle.co.jp/",
+  "periods": [
+    {
+      "start": "2015-04",
+      "end": "2016-12",
+      "type": "正社員"
+    }
+  ],
+  "positions": [
+    {
+      "title": "@cosme Q&A（旧chieco）の開発・運用",
+      "role": "Web Engineer / Scrum Master",
+      "start": "2015-04",
+      "end": "2016-12",
+      "description": [
+        "新卒で入社し、モノリスの一部であったchieco（現@cosme Q&A）を別システムに切り出してフルリニューアルするプロジェクトで、主にBackendとWeb Frontendを担当しました。当時、社内では初となるReact.jsの本番導入も行いました。",
+        "リリース後はサービスの運用を行いながら、社内でまだ浸透していなかったスクラム開発を採用し、実質的なスクラムマスターとしてチーム内の開発計画をリードしました。",
+        "そのほか、新規プロジェクトに利用する内部管理画面の開発のサポートを行いました。"
+      ],
+      "links": [
+        {
+          "title": "アイスタイルを退職します（はらへり日記）",
+          "href": "https://sota1235.hatenablog.com/entry/2016/12/08/155327"
+        }
+      ],
+      "skills": ["Laravel", "React.js", "Riot.js"]
+    }
+  ]
+}

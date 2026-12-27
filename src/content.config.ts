@@ -12,11 +12,13 @@ const blog = defineCollection({
   }),
 })
 
+const companySchema = z.enum(['mercari', '10X'])
+
 const companyBlog = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/companyBlog' }),
   schema: z.object({
     title: z.string(),
-    company: z.enum(['mercari', '10X']),
+    company: companySchema,
     link: z.string(),
     pubDate: z.coerce.date(),
     thumbnailImageUrl: z.string().optional(),
@@ -47,4 +49,56 @@ const other = defineCollection({
   schema: mediaSchema,
 })
 
-export const collections = { companyBlog, blog, podcasts, slides, other }
+const yearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/)
+
+const endsAfterStart = ({ start, end }: { start: string; end?: string }) =>
+  !end || end >= start
+const periodOrder = { message: 'end は start 以降にする' }
+
+const jobs = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/jobs' }),
+  schema: z.object({
+    name: z.string(),
+    formerName: z.string().optional(),
+    role: z.string(),
+    website: z.string(),
+    companyBlog: companySchema.optional(),
+    // 新しい順に並べる。end が無ければ継続中
+    periods: z
+      .array(
+        z
+          .object({
+            start: yearMonth,
+            end: yearMonth.optional(),
+            type: z.enum(['正社員', '業務委託']),
+          })
+          .refine(endsAfterStart, periodOrder)
+      )
+      .min(1),
+    positions: z.array(
+      z
+        .object({
+          title: z.string(),
+          role: z.string(),
+          start: yearMonth,
+          end: yearMonth.optional(),
+          description: z.array(z.string()),
+          points: z.array(z.string()).default([]),
+          links: z
+            .array(z.object({ title: z.string(), href: z.string() }))
+            .default([]),
+          skills: z.array(z.string()).default([]),
+        })
+        .refine(endsAfterStart, periodOrder)
+    ),
+  }),
+})
+
+export const collections = {
+  companyBlog,
+  blog,
+  podcasts,
+  slides,
+  other,
+  jobs,
+}

@@ -1,0 +1,43 @@
+{
+  "name": "ELYZA",
+  "role": "Software Engineer → Advisory",
+  "website": "https://elyza.ai/",
+  "periods": [
+    {
+      "start": "2023-12",
+      "type": "業務委託"
+    },
+    {
+      "start": "2020-05",
+      "end": "2021-04",
+      "type": "正社員"
+    }
+  ],
+  "positions": [
+    {
+      "title": "プロダクトセキュリティのアドバイザリー",
+      "role": "Security Engineer",
+      "start": "2023-12",
+      "description": [
+        "プロダクトセキュリティ周りのアドバイザリー業務を行っています。必要なことがあれば少し手を動かしつつ、会社のプロダクトセキュリティにまつわる課題に関して壁打ちや相談、情報共有を行なっています。"
+      ]
+    },
+    {
+      "title": "需要予測AIアプリケーション開発",
+      "role": "Software Engineer",
+      "start": "2020-05",
+      "end": "2021-04",
+      "description": [
+        "小売業者向けに「何日にどれくらいどの商品が売れるか」を予測（需要予測）したデータを提供するサービスの開発を行いました。サービス自体はリリースには至っていません。",
+        "WebのFrontend、APIサーバからML pipelineに渡るまで、必要に応じた範囲で開発を行いました。また、プロダクト面での戦略策定や仕様決め、顧客へのヒアリング等も行いました。"
+      ],
+      "links": [
+        {
+          "title": "近況報告その1（はらへり日記）",
+          "href": "https://sota1235.hatenablog.com/entry/2021/07/12/142232"
+        }
+      ],
+      "skills": ["Node.js", "Next.js", "Express.js", "Python", "AWS"]
+    }
+  ]
+}
