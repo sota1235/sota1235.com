@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
-const urls = ['/', '/biography', '/biography/10x', '/blog']
+const urls = ['/', '/biography', '/biography/10x', '/blog', '/live']
 
 test.describe('Accessibility tests', () => {
   for (const url of urls) {
