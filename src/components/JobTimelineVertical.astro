@@ -39,14 +39,22 @@ const toLanes = (type: (typeof types)[number]) => {
   return { type, blocks, laneCount: laneEnds.length }
 }
 
-const [fullTime, contract] = types.map(toLanes)
-const groups = [
-  { ...fullTime, firstColumn: 2 },
-  { ...contract, firstColumn: 2 + fullTime.laneCount },
-]
+const lanes = types.map(toLanes).filter(({ blocks }) => blocks.length > 0)
+const groups = lanes.map((group, index) => ({
+  ...group,
+  firstColumn:
+    2 + lanes.slice(0, index).reduce((sum, lane) => sum + lane.laneCount, 0),
+}))
 
-const columns = `grid-template-columns: 2.25rem repeat(${fullTime.laneCount}, minmax(0, 1.4fr)) repeat(${contract.laneCount}, minmax(0, 1fr))`
-const rows = `grid-template-rows: repeat(${years.length * 12}, 0.2875rem)`
+const laneWidths = { 正社員: '1.4fr', 業務委託: '1fr' }
+const columns = `grid-template-columns: 2.25rem ${lanes
+  .map(
+    ({ type, laneCount }) =>
+      `repeat(${laneCount}, minmax(0, ${laneWidths[type]}))`
+  )
+  .join(' ')}`
+/** 1行が1か月。社名が収まらない短い期間の行は、社名の分まで伸びる */
+const rows = `grid-template-rows: repeat(${years.length * 12}, minmax(0.2875rem, auto))`
 
 const blockColors = {
   正社員: 'bg-ink text-surface',
@@ -65,35 +73,38 @@ const blockColors = {
     </span>
   ))}
 </div>
-<div class="relative border-b-2 border-line-strong">
-  <div class="absolute inset-0" aria-hidden="true">
-    {years.map((year) => (
-      <div class="h-[3.45rem] border-t border-line pt-1 text-xs text-ink-muted first:border-t-0">
-        {year}
-      </div>
-    ))}
-  </div>
-  <ul class="relative grid gap-x-2" style={`${columns}; ${rows}`}>
-    {groups.flatMap(({ blocks, firstColumn }) =>
-      blocks.map(({ job, period, start, end, lane }) => (
-        <li
-          class="grid py-px"
-          style={`grid-column: ${firstColumn + lane}; grid-row: ${rowEnd - end + 1} / ${rowEnd - start + 1}`}
+<ul
+  class="grid gap-x-2 border-b-2 border-line-strong"
+  style={`${columns}; ${rows}`}
+>
+  {years.map((year, index) => (
+    <li
+      class="border-t border-line pt-1 text-xs text-ink-muted first:border-t-0"
+      style={`grid-column: 1 / -1; grid-row: ${index * 12 + 1} / span 12`}
+      aria-hidden="true"
+    >
+      {year}
+    </li>
+  ))}
+  {groups.flatMap(({ blocks, firstColumn }) =>
+    blocks.map(({ job, period, start, end, lane }) => (
+      <li
+        class="grid py-px"
+        style={`grid-column: ${firstColumn + lane}; grid-row: ${rowEnd - end + 1} / ${rowEnd - start + 1}`}
+      >
+        <a
+          href={jobPath(job)}
+          class:list={[
+            'border-2 border-line-strong px-1.5 py-1 font-bold wrap-anywhere underline underline-offset-3 active:bg-accent-soft active:text-ink',
+            blockColors[period.type],
+          ]}
         >
-          <a
-            href={jobPath(job)}
-            class:list={[
-              'border-2 border-line-strong px-1.5 py-1 font-bold wrap-anywhere underline underline-offset-3 active:bg-accent-soft active:text-ink',
-              blockColors[period.type],
-            ]}
-          >
-            {job.data.name}
-            <span class="sr-only">
-              {period.type} {formatPeriod(period)}
-            </span>
-          </a>
-        </li>
-      ))
-    )}
-  </ul>
-</div>
+          {job.data.name}
+          <span class="sr-only">
+            {period.type} {formatPeriod(period)}
+          </span>
+        </a>
+      </li>
+    ))
+  )}
+</ul>
