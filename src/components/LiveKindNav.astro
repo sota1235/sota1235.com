@@ -1,0 +1,35 @@
+---
+import { liveKinds, liveListPath, type LiveKind } from '../utils/lives'
+
+type Props = {
+  current?: LiveKind
+}
+
+const { current } = Astro.props
+
+const items = [
+  { kind: undefined, label: 'All' },
+  ...(Object.entries(liveKinds) as [LiveKind, string][]).map(
+    ([kind, label]) => ({ kind, label })
+  ),
+]
+---
+
+<nav aria-label="種類">
+  <ul class="mb-6 flex flex-wrap justify-center gap-x-2 md:mb-14 md:gap-x-4">
+    {items.map(({ kind, label }) => (
+      <li>
+        <a
+          href={liveListPath(kind)}
+          aria-current={kind === current ? 'true' : undefined}
+          class:list={[
+            'flex min-h-11 items-center px-1.5 font-bold underline-offset-6 hover:text-accent md:text-xl',
+            kind === current ? 'text-accent underline' : 'text-ink',
+          ]}
+        >
+          {label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

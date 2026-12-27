@@ -1,0 +1,35 @@
+---
+import LiveJacket from './LiveJacket.astro'
+import {
+  artistNames,
+  formatLiveDates,
+  liveKinds,
+  type Live,
+} from '../utils/lives'
+
+type Props = {
+  live: Live
+  count: number
+}
+
+const { live, count } = Astro.props
+const { dates, kind, title, venue } = live.data
+
+const artists = artistNames(live)
+---
+
+<li class="min-w-0 text-ink">
+  <LiveJacket live={live} count={count} />
+  <p class="mt-3 text-xs leading-5 md:mt-4 md:text-[13px]">
+    {formatLiveDates(dates)} | <span class="font-bold">{liveKinds[kind]}</span>
+  </p>
+  <h2 class="mt-1 font-mincho text-sm leading-relaxed font-semibold wrap-anywhere md:text-lg">
+    {artists || title}
+  </h2>
+  {artists && title && (
+    <p class="mt-0.5 text-xs leading-relaxed wrap-anywhere md:text-sm">
+      {title}
+    </p>
+  )}
+  {venue && <p class="mt-1 text-xs leading-normal md:text-sm">{venue}</p>}
+</li>

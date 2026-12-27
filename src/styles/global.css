@@ -9,8 +9,30 @@
   --color-line: #d0dbdf;
   --color-line-strong: var(--color-ink);
 
+  --color-jacket-ink: #154b5f;
+  --color-jacket-white: #ffffff;
+  --color-jacket-pale: #ddf6ff;
+  --color-jacket-blue: #0e789f;
+  --color-jacket-gray: #d0dbdf;
+  --color-jacket-slate: #466b79;
+
+  --font-mincho: var(--font-noto-serif-jp);
+
   --spacing-page-end: 200px;
 }
+
+/* 紺の地のページ。部品はトークン名のまま使える */
+[data-theme='navy'] {
+  --color-surface: #154b5f;
+  --color-ink: #ffffff;
+  --color-ink-muted: #d0dbdf;
+  --color-accent: #ddf6ff;
+  --color-accent-soft: #466b79;
+  --color-line: #466b79;
+  --color-line-strong: #ffffff;
+}
+
+@custom-variant navy (&:where([data-theme='navy'] *));
 
 @plugin '@tailwindcss/typography';
 

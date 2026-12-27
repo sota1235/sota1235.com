@@ -1,0 +1,46 @@
+---
+type Props = {
+  current: number
+  last: number
+  toPath: (page: number) => string
+}
+
+const { current, last, toPath } = Astro.props
+
+// 最初と最後、今のページとその前後を出し、間は「…」で省く
+const pages = Array.from({ length: last }, (_, index) => index + 1).filter(
+  (page) => page === 1 || page === last || Math.abs(page - current) <= 1
+)
+const cell =
+  'flex min-h-11 min-w-9 items-center justify-center font-bold md:min-w-11 md:text-lg'
+---
+
+{last > 1 && (
+  <nav aria-label="ページ" class="mt-12 md:mt-24">
+    <ul class="flex justify-center text-ink">
+      {pages.map((page, index) => (
+        <>
+          {index > 0 && page - pages[index - 1] > 1 && (
+            <li class={cell} aria-hidden="true">
+              …
+            </li>
+          )}
+          <li>
+            <a
+              href={toPath(page)}
+              aria-label={`${page}ページ目`}
+              aria-current={page === current ? 'page' : undefined}
+              class:list={[
+                cell,
+                'underline-offset-6 hover:text-accent',
+                page === current && 'text-accent underline',
+              ]}
+            >
+              {page}
+            </a>
+          </li>
+        </>
+      ))}
+    </ul>
+  </nav>
+)}
