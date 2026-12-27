@@ -41,6 +41,7 @@ The site uses Astro's content collections to manage different content types:
 - **slides** (`src/content/slides/`): JSON files for presentation/talk metadata
 - **other** (`src/content/other/`): Additional media items
 - **jobs** (`src/content/jobs/`): JSON files for job history, one file per company. The file name becomes the URL (`/biography/<id>/`)
+- **lives** (`src/content/lives/`): JSON files for concerts attended, one file per concert. The file name is the first date (`YYYY-MM-DD.json`, with `-2` for a second concert on the same day). `needsCheck: true` marks an unverified title
 
 All collections are defined with Zod schemas in `src/content.config.ts`.
 
@@ -63,6 +64,7 @@ All collections are defined with Zod schemas in `src/content.config.ts`.
 
 - **Dynamic routes**: `/blog/[slug]/` renders individual blog posts
 - **Job history**: `/biography/[slug]/` renders each company from the `jobs` collection. `/biography` shows them as a timeline
+- **Lives**: `/live/[...path]` lists the `lives` collection, 24 per page. `/live/<kind>` filters by kind and `/live/2`, `/live/<kind>/2` are later pages
 - **OGP images**: `/blog/[slug]/ogp.png.ts` dynamically generates Open Graph images using `@vercel/og`
 - **RSS feed**: `/rss.xml.js` generates RSS feed for blog posts
 - **Main pages**: `/` (home), `/blog` (blog listing), `/media` (overview), `/media/podcasts`, `/media/slides`, `/media/other`, `/biography`
@@ -79,7 +81,7 @@ All collections are defined with Zod schemas in `src/content.config.ts`.
 
 | やりたいこと | 部品 |
 | --- | --- |
-| ページの題（1ページに1つ） | `PageTitle`（固定ページは `page`、トップは `site`、記事は `post`、経歴の詳細は `job`） |
+| ページの題（1ページに1つ） | `PageTitle`（固定ページは `page`、トップは `site`、記事は `post`、経歴の詳細は `job`、ライブは `live`） |
 | ページの中を区切る | `SectionTitle` |
 | 一覧を年や種類で分ける | `Label` |
 | 固定ページの文章 | `Text`（`lead` / `body` / `detail` / `caption`）。長い文章は `detail` |
@@ -91,10 +93,14 @@ All collections are defined with Zod schemas in `src/content.config.ts`.
 | 経歴の一覧（期間の帯） | `JobTimeline`（スマホでは中で `JobTimelineVertical` に切り替わる） |
 | 経歴の詳細ページの会社の切り替え | `JobNav` |
 | 経歴の詳細ページの仕事1件 | `JobPosition` |
+| ライブの一覧の1公演 | `LiveTile`（正方形の絵は `LiveJacket`） |
+| ライブの種類の切り替え | `LiveKindNav` |
+| ページ送り | `Pagination` |
 | 補足 | `Note` |
 
 - 色はトークン名で書く（`text-ink`、`border-line` など）。色コードや `gray-500` のような既定の色を直接書かない
 - 文字、線、アイコンは `ink`。`accent` はリンクのホバー、現在地、社外記事、OGP画像のサイト名だけに使い、白地以外には載せない
+- 紺の地のページは `Layout` に `theme="navy"` を渡す。トークンの値が紺の地用に変わるので、部品はそのまま使える。紺の地だけの指定は `navy:` で書く
 - `className` でサイズや色を上書きしない。渡すのは余白などの置き場所の調整だけにし、違う見た目が要るならvariantを足す
 - ヘッダーの項目は `Header.astro` の `navItems` に、SNSのリンクは `SnsLinks.astro` の `snsLinks` に足す
 - ページ末尾の余白は `Layout` が持つ
@@ -122,7 +128,7 @@ Uses **pnpm** (version pinned by `packageManager` in package.json)
 The CI pipeline (`.github/workflows/ci.yml`) enforces:
 1. **Linting**: Prettier formatting check
 2. **Type checking**: `astro check` for type safety
-3. **Accessibility**: Playwright + axe-core (WCAG 2.1 AA) on built site (checks /, /biography, /biography/10x, /blog)
+3. **Accessibility**: Playwright + axe-core (WCAG 2.1 AA) on built site (checks /, /biography, /biography/10x, /blog, /live)
 4. **Performance**: Lighthouse CI with preset thresholds
 
 ## Key Technical Details
