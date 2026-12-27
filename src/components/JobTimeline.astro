@@ -72,14 +72,11 @@ const columns = `grid-template-columns: repeat(${years.length}, minmax(0, 1fr))`
             class="group grid grid-cols-[--spacing(62)_minmax(0,1fr)] items-center py-3.5 text-ink hover:bg-accent-soft"
           >
             <div class="bg-surface group-hover:bg-accent-soft pr-4">
-              <p class="text-xl font-bold group-hover:underline">
+              <p class="text-xl font-bold group-hover:underline pointer-coarse:underline">
                 {job.data.name}
                 {job.data.formerName && (
                   <span class="text-sm">（旧{job.data.formerName}）</span>
                 )}
-                <span class="ml-1" aria-hidden="true">
-                  &rarr;
-                </span>
               </p>
               <Text variant="caption">{job.data.role}</Text>
               <ul class="sr-only">
