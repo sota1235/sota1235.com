@@ -17,4 +17,18 @@ test.describe('Accessibility tests', () => {
       expect(accessibilityScanResults.violations).toEqual([])
     })
   }
+
+  test('should not have accessibility violations on the list view of /live', async ({
+    page,
+  }) => {
+    await page.goto('/live')
+    await page.getByRole('button', { name: 'リストで表示' }).click()
+    await expect(page.locator('html')).toHaveAttribute('data-view', 'list')
+
+    const accessibilityScanResults = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze()
+
+    expect(accessibilityScanResults.violations).toEqual([])
+  })
 })
