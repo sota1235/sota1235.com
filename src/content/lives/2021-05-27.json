@@ -1,5 +1,6 @@
 {
   "dates": ["2021-05-27"],
   "kind": "oneman",
-  "artists": ["Hump Back"]
+  "artists": ["Hump Back"],
+  "logo": "../../assets/logos/hump-back.svg"
 }

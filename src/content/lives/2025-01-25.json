@@ -3,5 +3,6 @@
   "kind": "oneman",
   "artists": ["the pillows"],
   "title": "LOSTMAN GO TO CITY 2024-25",
-  "venue": "なんばHatch"
+  "venue": "なんばHatch",
+  "logo": "../../assets/logos/the-pillows.svg"
 }

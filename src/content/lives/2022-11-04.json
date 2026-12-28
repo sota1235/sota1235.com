@@ -3,5 +3,6 @@
   "kind": "oneman",
   "artists": ["サンボマスター"],
   "title": "サンボマスター ワンマンツアー2022「LIVE & PEACE」",
-  "venue": "KT Zepp Yokohama"
+  "venue": "KT Zepp Yokohama",
+  "logo": "../../assets/logos/sambomaster.svg"
 }

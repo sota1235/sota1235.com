@@ -3,5 +3,6 @@
   "kind": "oneman",
   "artists": ["B'z"],
   "title": "B'z LIVE-GYM Pleasure 2023 -STARS-",
-  "venue": "ヤンマースタジアム"
+  "venue": "ヤンマースタジアム",
+  "logo": "../../assets/logos/bz.svg"
 }

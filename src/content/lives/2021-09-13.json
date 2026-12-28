@@ -4,5 +4,6 @@
   "artists": ["Hump Back"],
   "title": "Hump Back pre. “ACHATTER tour”",
   "venue": "STUDIO COAST",
-  "needsCheck": true
+  "needsCheck": true,
+  "logo": "../../assets/logos/hump-back.svg"
 }

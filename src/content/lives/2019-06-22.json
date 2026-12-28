@@ -3,5 +3,6 @@
   "kind": "oneman",
   "artists": ["RADWIMPS"],
   "title": "RADWIMPS「ANTI ANTI GENERATION TOUR 2019」",
-  "venue": "ZOZOマリンスタジアム"
+  "venue": "ZOZOマリンスタジアム",
+  "logo": "../../assets/logos/radwimps.svg"
 }
