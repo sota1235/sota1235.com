@@ -11,7 +11,7 @@ type Props = Omit<HTMLAttributes<'a'>, 'class' | 'href'> & {
 const { href, variant = 'inline', ...props } = Astro.props
 
 const variants = {
-  inline: 'underline hover:text-accent',
+  inline: 'underline hover:text-accent dark:hover:decoration-2',
   standalone:
     'text-lg font-bold text-ink hover:text-accent dark:hover:underline md:text-xl',
 }
