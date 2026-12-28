@@ -3,5 +3,6 @@
   "kind": "oneman",
   "artists": ["MAN WITH A MISSION"],
   "title": "MAN WITH A MISSION Presents Break and Cross the Walls Tour 2022",
-  "venue": "有明アリーナ"
+  "venue": "有明アリーナ",
+  "logo": "../../assets/logos/man-with-a-mission.svg"
 }
