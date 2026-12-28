@@ -38,28 +38,42 @@ const layouts = {
     date: 'bottom-(--pad) left-(--pad)',
   },
 }
+const { logo } = live.data
 ---
 
 <div
   aria-hidden="true"
   class:list={[
     '@container relative aspect-square overflow-hidden font-bold',
-    colors[(seed + count) % colors.length],
+    logo
+      ? 'border border-line bg-jacket-white text-jacket-ink'
+      : colors[(seed + count) % colors.length],
   ]}
   style={`--pad: ${PADDING}cqw`}
 >
-  <p
-    class:list={['absolute whitespace-nowrap', layouts[layout].text]}
-    style={`font-size: ${fontSize.toFixed(2)}cqw`}
-  >
-    {lines.map((line) => (
-      <span class="block">{line}</span>
-    ))}
-  </p>
+  {logo ? (
+    <img
+      src={logo.src}
+      alt=""
+      width={logo.width}
+      height={logo.height}
+      loading="lazy"
+      class="absolute top-[14cqw] left-[12cqw] h-[64cqw] w-[76cqw] object-contain"
+    />
+  ) : (
+    <p
+      class:list={['absolute whitespace-nowrap', layouts[layout].text]}
+      style={`font-size: ${fontSize.toFixed(2)}cqw`}
+    >
+      {lines.map((line) => (
+        <span class="block">{line}</span>
+      ))}
+    </p>
+  )}
   <p
     class:list={[
       'absolute text-[max(10px,7cqw)] leading-none tracking-[0.08em] view-list:hidden',
-      layouts[layout].date,
+      logo ? 'bottom-(--pad) left-(--pad)' : layouts[layout].date,
     ]}
   >
     {formatShortLiveDates(live.data.dates)}
