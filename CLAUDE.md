@@ -94,6 +94,7 @@ All collections are defined with Zod schemas in `src/content.config.ts`.
 | 経歴の詳細ページの会社の切り替え | `JobNav` |
 | 経歴の詳細ページの仕事1件 | `JobPosition` |
 | ライブの一覧の1公演 | `LiveTile`（正方形の絵は `LiveJacket`） |
+| ライブの一覧のマス目とリストの切り替え | `LiveViewToggle`（リストのときだけの指定は `view-list:` で書く） |
 | ライブの種類の切り替え | `LiveKindNav` |
 | ページ送り | `Pagination` |
 | 補足 | `Note` |

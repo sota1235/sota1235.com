@@ -33,6 +33,7 @@
 }
 
 @custom-variant navy (&:where([data-theme='navy'] *));
+@custom-variant view-list (&:where([data-view='list'] *));
 
 @plugin '@tailwindcss/typography';
 

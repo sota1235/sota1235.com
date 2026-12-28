@@ -3,6 +3,7 @@ import { Font } from 'astro:assets'
 import Layout from '../../layouts/Layout.astro'
 import LiveKindNav from '../../components/LiveKindNav.astro'
 import LiveTile from '../../components/LiveTile.astro'
+import LiveViewToggle from '../../components/LiveViewToggle.astro'
 import PageTitle from '../../components/PageTitle.astro'
 import Pagination from '../../components/Pagination.astro'
 import { jacketText } from '../../utils/jacket'
@@ -62,9 +63,12 @@ const title = ['LIVE', kind && liveKinds[kind], page > 1 && `${page}ページ目
   width="wide"
 >
   <Font slot="head" cssVariable="--font-noto-serif-jp" />
-  <PageTitle size="live">Live</PageTitle>
+  <div class="flex items-center justify-between">
+    <PageTitle size="live">Live</PageTitle>
+    <LiveViewToggle />
+  </div>
   <LiveKindNav current={kind} />
-  <ul class="grid grid-cols-2 gap-x-5 gap-y-9 md:grid-cols-3 md:gap-x-10 md:gap-y-14 lg:grid-cols-4">
+  <ul class="grid grid-cols-2 gap-x-5 gap-y-9 md:grid-cols-3 md:gap-x-10 md:gap-y-14 lg:grid-cols-4 view-list:block">
     {items.map(({ live, count }) => (
       <LiveTile live={live} count={count} />
     ))}
