@@ -81,7 +81,7 @@ All collections are defined with Zod schemas in `src/content.config.ts`.
 
 | やりたいこと | 部品 |
 | --- | --- |
-| ページの題（1ページに1つ） | `PageTitle`（固定ページは `page`、トップは `site`、記事は `post`、経歴の詳細は `job`、ライブは `live`） |
+| ページの題（1ページに1つ） | `PageTitle`（固定ページは `page`、トップは `site`、記事は `post`、経歴の詳細は `job`） |
 | ページの中を区切る | `SectionTitle` |
 | 一覧を年や種類で分ける | `Label` |
 | 固定ページの文章 | `Text`（`lead` / `body` / `detail` / `caption`）。長い文章は `detail` |
@@ -100,8 +100,8 @@ All collections are defined with Zod schemas in `src/content.config.ts`.
 | 補足 | `Note` |
 
 - 色はトークン名で書く（`text-ink`、`border-line` など）。色コードや `gray-500` のような既定の色を直接書かない
-- 文字、線、アイコンは `ink`。`accent` はリンクのホバー、現在地、社外記事、OGP画像のサイト名だけに使い、白地か紺の地のページ以外には載せない
-- 紺の地のページは `Layout` に `theme="navy"` を渡す。トークンの値が紺の地用に変わるので、部品はそのまま使える。紺の地だけの指定は `navy:` で書く。`accent` は文字の白と近いので、ホバーと現在地には下線も付ける
+- 文字、線、アイコンは `ink`。`accent` はリンクのホバー、現在地、社外記事、OGP画像のサイト名だけに使い、ページの地（`surface`）以外には載せない
+- ダークモードは端末の設定（`prefers-color-scheme`）に合わせて切り替わる。トークンの値が紺の地用に変わるので、部品はそのまま使える。暗いときだけの指定は `dark:` で書く。`accent` は文字の白と近いので、ホバーと現在地が色だけで決まる箇所には `dark:` で下線も付ける
 - `className` でサイズや色を上書きしない。渡すのは余白などの置き場所の調整だけにし、違う見た目が要るならvariantを足す
 - ヘッダーの項目は `Header.astro` の `navItems` に、SNSのリンクは `SnsLinks.astro` の `snsLinks` に足す
 - ページ末尾の余白は `Layout` が持つ
