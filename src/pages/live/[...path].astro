@@ -1,5 +1,4 @@
 ---
-import { Font } from 'astro:assets'
 import Layout from '../../layouts/Layout.astro'
 import LiveKindNav from '../../components/LiveKindNav.astro'
 import LiveTile from '../../components/LiveTile.astro'
@@ -59,13 +58,13 @@ const title = ['LIVE', kind && liveKinds[kind], page > 1 && `${page}ページ目
 <Layout
   title={title}
   description="Lives and music festivals @sota1235 has been to"
-  theme="navy"
   width="wide"
 >
-  <Font slot="head" cssVariable="--font-noto-serif-jp" />
-  <div class="flex items-center justify-between">
-    <PageTitle size="live">Live</PageTitle>
-    <LiveViewToggle />
+  <div class="relative">
+    <PageTitle>LIVE</PageTitle>
+    <div class="absolute inset-y-0 right-0 flex items-center">
+      <LiveViewToggle />
+    </div>
   </div>
   <LiveKindNav current={kind} />
   <ul class="grid grid-cols-2 gap-x-5 gap-y-9 md:grid-cols-3 md:gap-x-10 md:gap-y-14 lg:grid-cols-4 view-list:block">

@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig, fontProviders } from 'astro/config'
+import { defineConfig } from 'astro/config'
 import mdx from '@astrojs/mdx'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
@@ -25,17 +25,6 @@ export default defineConfig({
       ],
     ],
   },
-  fonts: [
-    {
-      provider: fontProviders.google(),
-      name: 'Noto Serif JP',
-      cssVariable: '--font-noto-serif-jp',
-      weights: ['500 600'],
-      styles: ['normal'],
-      subsets: ['japanese'],
-      fallbacks: ['Hiragino Mincho ProN', 'serif'],
-    },
-  ],
   integrations: [
     mdx(),
     sitemap(),

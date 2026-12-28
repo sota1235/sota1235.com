@@ -15,7 +15,7 @@ const { layout, lines, seed, fontSize } = layoutJacket(jacketText(live))
 const colors = [
   'bg-jacket-pale text-jacket-ink',
   'bg-jacket-blue text-jacket-white',
-  'bg-jacket-white text-jacket-ink',
+  'bg-ink text-surface',
   'bg-jacket-gray text-jacket-ink',
   'bg-jacket-slate text-jacket-white',
 ]
@@ -43,7 +43,7 @@ const layouts = {
 <div
   aria-hidden="true"
   class:list={[
-    '@container relative aspect-square overflow-hidden font-mincho font-medium',
+    '@container relative aspect-square overflow-hidden font-bold',
     colors[(seed + count) % colors.length],
   ]}
   style={`--pad: ${PADDING}cqw`}

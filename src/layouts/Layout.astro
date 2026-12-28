@@ -8,7 +8,6 @@ interface Props {
   title: string
   description: string
   image?: string
-  theme?: 'white' | 'navy'
   width?: 'normal' | 'wide'
 }
 
@@ -16,18 +15,17 @@ const {
   title,
   description,
   image = '/ogp.webp',
-  theme = 'white',
   width = 'normal',
 } = Astro.props
 
 const widths = {
   normal: 'max-w-4xl px-4 lg:px-0',
-  wide: 'max-w-322 px-7.5 lg:px-16',
+  wide: 'max-w-322 px-4 lg:px-16',
 }
 ---
 
 <!doctype html>
-<html lang="ja" data-theme={theme} class="bg-surface">
+<html lang="ja" class="bg-surface">
   <head>
     <!-- Google tag (gtag.js) -->
     <script
@@ -70,7 +68,6 @@ const widths = {
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={new URL(image, Astro.url)} />
-    <slot name="head" />
   </head>
 
   <body>
