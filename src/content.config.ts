@@ -100,7 +100,13 @@ const lives = defineCollection({
     z
       .object({
         // 行った日だけを古い順に並べる
-        dates: z.array(z.iso.date()).min(1),
+        dates: z
+          .array(z.iso.date())
+          .min(1)
+          .refine(
+            (dates) => dates.every((date, i) => i === 0 || dates[i - 1] < date),
+            { message: 'dates は古い順に、重複なく並べる' }
+          ),
         kind: z.enum(['oneman', 'taiban', 'fes', 'online']),
         artists: z.array(z.string()),
         title: z.string().optional(),
