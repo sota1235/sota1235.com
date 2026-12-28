@@ -1,0 +1,81 @@
+---
+import { PADDING, jacketText, layoutJacket } from '../utils/jacket'
+import { formatShortLiveDates, type Live } from '../utils/lives'
+
+type Props = {
+  live: Live
+  /** 同じ名前の何回目の公演か。色を変えるために使う */
+  count: number
+}
+
+const { live, count } = Astro.props
+
+const { layout, lines, seed, fontSize } = layoutJacket(jacketText(live))
+
+const colors = [
+  'bg-jacket-pale text-jacket-ink',
+  'bg-jacket-blue text-jacket-white',
+  'bg-ink text-surface',
+  'bg-jacket-gray text-jacket-ink',
+  'bg-jacket-slate text-jacket-white',
+]
+
+const layouts = {
+  vertical: {
+    text: 'top-(--pad) right-(--pad) leading-[1.35] tracking-widest [writing-mode:vertical-rl]',
+    date: 'bottom-(--pad) left-(--pad)',
+  },
+  top: {
+    text: 'top-(--pad) left-(--pad) leading-[1.12]',
+    date: 'right-(--pad) bottom-(--pad)',
+  },
+  bottom: {
+    text: 'bottom-(--pad) left-(--pad) leading-[1.12]',
+    date: 'top-(--pad) left-(--pad)',
+  },
+  center: {
+    text: 'inset-x-(--pad) top-1/2 -translate-y-1/2 text-center leading-[1.12]',
+    date: 'bottom-(--pad) left-(--pad)',
+  },
+}
+const { logo } = live.data
+---
+
+<div
+  aria-hidden="true"
+  class:list={[
+    '@container relative aspect-square overflow-hidden font-bold',
+    logo
+      ? 'border border-line bg-jacket-white text-jacket-ink'
+      : colors[(seed + count) % colors.length],
+  ]}
+  style={`--pad: ${PADDING}cqw`}
+>
+  {logo ? (
+    <img
+      src={logo.src}
+      alt=""
+      width={logo.width}
+      height={logo.height}
+      loading="lazy"
+      class="absolute top-[14cqw] left-[12cqw] h-[64cqw] w-[76cqw] object-contain"
+    />
+  ) : (
+    <p
+      class:list={['absolute whitespace-nowrap', layouts[layout].text]}
+      style={`font-size: ${fontSize.toFixed(2)}cqw`}
+    >
+      {lines.map((line) => (
+        <span class="block">{line}</span>
+      ))}
+    </p>
+  )}
+  <p
+    class:list={[
+      'absolute text-[max(10px,7cqw)] leading-none tracking-[0.08em] view-list:hidden',
+      logo ? 'bottom-(--pad) left-(--pad)' : layouts[layout].date,
+    ]}
+  >
+    {formatShortLiveDates(live.data.dates)}
+  </p>
+</div>

@@ -1,0 +1,45 @@
+---
+import LiveJacket from './LiveJacket.astro'
+import {
+  artistNames,
+  formatLiveDates,
+  liveKinds,
+  type Live,
+} from '../utils/lives'
+
+type Props = {
+  live: Live
+  count: number
+}
+
+const { live, count } = Astro.props
+const { dates, kind, title, venue } = live.data
+
+const artists = artistNames(live)
+---
+
+<li class="min-w-0 text-ink view-list:grid view-list:grid-cols-[--spacing(12)_minmax(0,1fr)_auto] view-list:items-center view-list:gap-x-3 view-list:border-b view-list:border-line view-list:py-2.5 md:view-list:grid-cols-[--spacing(14)_minmax(0,2fr)_minmax(0,1fr)_--spacing(32)] md:view-list:gap-x-5">
+  <div class="view-list:row-span-2 md:view-list:row-span-1">
+    <LiveJacket live={live} count={count} />
+  </div>
+  <p class="mt-3 text-xs leading-5 md:mt-4 md:text-[13px] view-list:order-1 view-list:mt-0 view-list:self-start view-list:text-right md:view-list:order-last md:view-list:col-start-4 md:view-list:self-center">
+    {formatLiveDates(dates)}
+    <span class="mx-1 view-list:hidden">|</span>
+    <span class="font-bold view-list:block">{liveKinds[kind]}</span>
+  </p>
+  <div class="mt-1 view-list:mt-0 view-list:min-w-0">
+    <h2 class="text-sm leading-relaxed font-bold wrap-anywhere md:text-lg view-list:line-clamp-2">
+      {artists || title}
+    </h2>
+    {artists && title && (
+      <p class="mt-0.5 text-xs leading-relaxed wrap-anywhere md:text-sm view-list:mt-0 view-list:line-clamp-2">
+        {title}
+      </p>
+    )}
+  </div>
+  {venue && (
+    <p class="mt-1 text-xs leading-normal md:text-sm view-list:order-2 view-list:col-span-2 view-list:col-start-2 view-list:mt-0 view-list:truncate md:view-list:order-1 md:view-list:col-span-1 md:view-list:col-start-3">
+      {venue}
+    </p>
+  )}
+</li>

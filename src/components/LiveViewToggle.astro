@@ -1,0 +1,65 @@
+---
+import GridIcon from './icons/GridIcon.astro'
+import ListIcon from './icons/ListIcon.astro'
+
+const views = [
+  { view: 'list', label: 'リストで表示', Icon: ListIcon },
+  { view: 'grid', label: 'マス目で表示', Icon: GridIcon },
+]
+---
+
+<div role="group" aria-label="表示の切り替え" class="flex">
+  {views.map(({ view, label, Icon }) => (
+    <button
+      type="button"
+      data-view-button={view}
+      aria-label={label}
+      aria-pressed={view === 'grid' ? 'true' : 'false'}
+      class="flex h-11 w-11 cursor-pointer items-center justify-center border-b-2 border-transparent text-ink opacity-70 hover:opacity-100 aria-pressed:border-line-strong aria-pressed:opacity-100"
+    >
+      <Icon className="h-6 w-6 fill-current" />
+    </button>
+  ))}
+</div>
+{/* 一覧が描かれる前に、前回選んだ表示にする */}
+<script is:inline>
+  ;(() => {
+    const KEY = 'liveView'
+    const buttons = document.querySelectorAll('[data-view-button]')
+
+    const apply = (view) => {
+      document.documentElement.dataset.view = view
+      buttons.forEach((button) =>
+        button.setAttribute(
+          'aria-pressed',
+          String(button.dataset.viewButton === view)
+        )
+      )
+    }
+    // 保存が禁止されているブラウザでも、切り替えは動くようにする
+    const load = () => {
+      try {
+        return localStorage.getItem(KEY) === 'list' ? 'list' : 'grid'
+      } catch {
+        return 'grid'
+      }
+    }
+    const save = (view) => {
+      try {
+        localStorage.setItem(KEY, view)
+      } catch {}
+    }
+
+    apply(load())
+    buttons.forEach((button) =>
+      button.addEventListener('click', () => {
+        apply(button.dataset.viewButton)
+        save(button.dataset.viewButton)
+      })
+    )
+    // 戻るボタンで復元されたページにも、最後に選んだ表示を使う
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) apply(load())
+    })
+  })()
+</script>

@@ -94,6 +94,35 @@ const jobs = defineCollection({
   }),
 })
 
+const lives = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/lives' }),
+  schema: ({ image }) =>
+    z
+      .object({
+        // 行った日だけを古い順に並べる
+        dates: z
+          .array(z.iso.date())
+          .min(1)
+          .refine(
+            (dates) => dates.every((date, i) => i === 0 || dates[i - 1] < date),
+            { message: 'dates は古い順に、重複なく並べる' }
+          ),
+        kind: z.enum(['oneman', 'taiban', 'fes', 'online']),
+        artists: z.array(z.string()),
+        title: z.string().optional(),
+        // 出演者を書かない公演で、ジャケットに載せる短い名前
+        shortTitle: z.string().optional(),
+        venue: z.string().optional(),
+        // 公演か出演者のロゴ。あればジャケットの文字の代わりに載せる
+        logo: image().optional(),
+        // 公演名をまだ確かめていない印。公演名はそのまま表示する
+        needsCheck: z.boolean().default(false),
+      })
+      .refine(({ title, artists }) => title || artists.length > 0, {
+        message: 'title か artists のどちらかを書く',
+      }),
+})
+
 export const collections = {
   companyBlog,
   blog,
@@ -101,4 +130,5 @@ export const collections = {
   slides,
   other,
   jobs,
+  lives,
 }
