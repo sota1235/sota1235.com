@@ -18,7 +18,13 @@ const { link, imageUrl, title, mediaTitle } = Astro.props
   class="group flex items-center gap-4 border-b border-line py-4 hover:bg-accent-soft active:bg-accent-soft"
 >
   <div class="h-[80px] w-[80px] shrink-0 border border-line-strong md:h-[100px] md:w-[100px]">
-    <img class="h-full w-full object-contain" src={imageUrl} alt="" />
+    <img
+      class="h-full w-full object-contain"
+      src={imageUrl}
+      alt=""
+      width="100"
+      height="100"
+    />
   </div>
   <div class="min-w-0">
     <Text variant="caption">{mediaTitle}</Text>
