@@ -31,7 +31,7 @@ const items: { tag?: BlogTag; count?: number }[] = [
   id="blogTagFilter"
   popover
   aria-label="タグ"
-  class="w-[calc(100vw-2rem)] max-w-md rounded-lg border border-line-strong bg-surface p-4"
+  class="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-md overflow-y-auto rounded-lg border border-line-strong bg-surface p-4"
 >
   <ul class="flex flex-wrap gap-x-2">
     {items.map(({ tag, count }) => (
@@ -58,7 +58,9 @@ const items: { tag?: BlogTag; count?: number }[] = [
   @supports (position-area: block-end) {
     [popover] {
       inset: auto;
-      margin: 0.5rem 0 0;
+      margin: 0.5rem 0;
+      min-height: 10rem;
+      max-height: calc(100% - 1rem);
       position-area: block-end span-inline-start;
       position-try-fallbacks: flip-block;
     }

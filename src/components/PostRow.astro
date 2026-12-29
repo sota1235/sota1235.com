@@ -30,11 +30,16 @@ const variants = {
 }
 ---
 
-<li class:list={['grid font-bold text-ink', variants[variant].row]}>
-  <FormattedDate date={date} className={variants[variant].date} />
+<li class:list={['relative grid font-bold text-ink', variants[variant].row]}>
+  <div class={variants[variant].date}>
+    <FormattedDate date={date} />
+  </div>
   <a
     href={href}
-    class:list={['group min-w-0', variants[variant].link]}
+    class:list={[
+      'group min-w-0 after:absolute after:inset-0',
+      variants[variant].link,
+    ]}
     {...externalLinkProps(href)}
   >
     <p class="group-hover:text-accent dark:group-hover:underline">
@@ -51,7 +56,7 @@ const variants = {
     )}
   </a>
   {tags.length > 0 && (
-    <div class="col-start-2 row-start-1 md:col-start-3 md:max-w-60">
+    <div class="relative col-start-2 row-start-1 md:col-start-3 md:max-w-60">
       <TagLinks tags={tags} align="end" size="small" />
     </div>
   )}
