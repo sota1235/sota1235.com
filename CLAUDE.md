@@ -63,6 +63,7 @@ All collections are defined with Zod schemas in `src/content.config.ts`.
 ### Page Structure
 
 - **Dynamic routes**: `/blog/[slug]/` renders individual blog posts
+- **Blog tags**: `/blog/tags/[tag]/` lists the posts with one tag. `BlogTagNav` shows only tags used by 2 or more posts
 - **Job history**: `/biography/[slug]/` renders each company from the `jobs` collection. `/biography` shows them as a timeline
 - **Lives**: `/live/[...path]` lists the `lives` collection, 24 per page. `/live/<kind>` filters by kind and `/live/2`, `/live/<kind>/2` are later pages
 - **OGP images**: `/blog/[slug]/ogp.png.ts` dynamically generates Open Graph images using `@vercel/og`
@@ -96,6 +97,9 @@ All collections are defined with Zod schemas in `src/content.config.ts`.
 | ライブの一覧の1公演 | `LiveTile`（正方形の絵は `LiveJacket`） |
 | ライブの一覧のマス目とリストの切り替え | `LiveViewToggle`（リストのときだけの指定は `view-list:` で書く） |
 | ライブの種類の切り替え | `LiveKindNav` |
+| 記事のタグの切り替え | `BlogTagNav` |
+| 一覧を絞り込むリンクの並び | `FilterNav`（`LiveKindNav` と `BlogTagNav` の中身） |
+| 記事に付いたタグ | `TagLinks` |
 | ページ送り | `Pagination` |
 | 補足 | `Note` |
 
@@ -153,7 +157,8 @@ Cloudflare Workers Builds deploys `main` with the `cf` CLI. Worker settings are 
 When adding new blog posts:
 - Create `.md` or `.mdx` files in `src/content/blog/`
 - Include required frontmatter: `title`, `description`, `pubDate`
-- Optional: `updatedDate`, `draft` (defaults to false)
+- Optional: `updatedDate`, `tags`, `draft` (defaults to false)
+- Tags and their URL names are defined in `src/utils/blogTags.ts`. Add a new tag there first; unknown tags fail the build
 - Get posts with `getBlogPosts` (`src/utils/blog.ts`), not `getCollection('blog')`, so drafts stay out of production
 
 When drafting blog posts from notes (skills in `.claude/skills/`):

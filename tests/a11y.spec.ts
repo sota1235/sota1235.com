@@ -1,7 +1,14 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
-const urls = ['/', '/biography', '/biography/10x', '/blog', '/live']
+const urls = [
+  '/',
+  '/biography',
+  '/biography/10x',
+  '/blog',
+  '/blog/tags/javascript',
+  '/live',
+]
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test.describe(`Accessibility tests (${colorScheme})`, () => {

@@ -3,6 +3,7 @@ import Layout from './Layout.astro'
 import PageTitle from '../components/PageTitle.astro'
 import type { CollectionEntry } from 'astro:content'
 import FormattedDate from '../components/FormattedDate.astro'
+import TagLinks from '../components/TagLinks.astro'
 
 type Props = CollectionEntry<'blog'>
 
@@ -20,6 +21,7 @@ const { data, ...rest } = Astro.props
       <a href={`/blog/${rest.id}`}>
         <PageTitle size="post">{data.title}</PageTitle>
       </a>
+      <TagLinks tags={data.tags} align="center" />
     </div>
     <article class="prose prose-sm max-w-none list-inside md:prose-base prose-h1:my-8 prose-inline-code:mx-1 prose-inline-code:rounded-xs prose-inline-code:bg-accent-soft prose-inline-code:p-0.5 prose-inline-code:text-ink prose-inline-code:before:content-none prose-inline-code:after:content-none prose-code-link:decoration-ink">
       <slot />

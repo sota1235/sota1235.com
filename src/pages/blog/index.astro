@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content'
 import Layout from '../../layouts/Layout.astro'
+import BlogTagNav from '../../components/BlogTagNav.astro'
 import PageTitle from '../../components/PageTitle.astro'
 import PostRow from '../../components/PostRow.astro'
 import { getBlogPosts } from '../../utils/blog'
@@ -20,6 +21,7 @@ const posts = allPosts.sort((a, b) => {
 
 <Layout title="BLOG" description="Blog list page">
   <PageTitle>BLOG</PageTitle>
+  <BlogTagNav />
   <ul class="my-15">
     {posts.map((post) =>
       post.collection === 'blog' ? (
@@ -27,6 +29,7 @@ const posts = allPosts.sort((a, b) => {
           href={`/blog/${post.id}/`}
           title={post.data.title}
           date={post.data.pubDate}
+          tags={post.data.tags}
         />
       ) : (
         <PostRow

@@ -1,0 +1,33 @@
+---
+import { blogListPath, type BlogTag } from '../utils/blogTags'
+
+type Props = {
+  tags: BlogTag[]
+  align?: 'start' | 'center'
+}
+
+const { tags, align = 'start' } = Astro.props
+
+const aligns = {
+  start: 'justify-start',
+  center: 'justify-center',
+}
+---
+
+{tags.length > 0 && (
+  <ul
+    aria-label="タグ"
+    class:list={['flex flex-wrap gap-x-3 gap-y-1', aligns[align]]}
+  >
+    {tags.map((tag) => (
+      <li>
+        <a
+          href={blogListPath(tag)}
+          class="inline-block py-0.5 text-base font-normal text-ink-muted hover:text-accent hover:underline"
+        >
+          #{tag}
+        </a>
+      </li>
+    ))}
+  </ul>
+)}

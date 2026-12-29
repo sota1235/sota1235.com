@@ -1,6 +1,8 @@
 ---
 import ExternalLinkIcon from './icons/ExternalLinkIcon.astro'
 import FormattedDate from './FormattedDate.astro'
+import TagLinks from './TagLinks.astro'
+import type { BlogTag } from '../utils/blogTags'
 import { externalLinkProps, isExternal } from '../utils/link'
 
 type Props = {
@@ -8,14 +10,19 @@ type Props = {
   title: string
   date: Date
   source?: string
+  tags?: BlogTag[]
   variant?: 'page' | 'section'
 }
 
-const { href, title, date, source, variant = 'page' } = Astro.props
+const { href, title, date, source, tags = [], variant = 'page' } = Astro.props
 
 const variants = {
-  page: { link: 'text-xl md:flex-row md:text-2xl', date: 'w-[150px]' },
-  section: { link: 'text-xl lg:flex-row', date: 'w-44' },
+  page: {
+    link: 'text-xl md:flex-row md:text-2xl',
+    date: 'w-[150px]',
+    tags: 'md:pl-[150px]',
+  },
+  section: { link: 'text-xl lg:flex-row', date: 'w-44', tags: 'lg:pl-44' },
 }
 ---
 
@@ -47,4 +54,9 @@ const variants = {
       )}
     </div>
   </a>
+  {tags.length > 0 && (
+    <div class:list={['mt-2', variants[variant].tags]}>
+      <TagLinks tags={tags} />
+    </div>
+  )}
 </li>
