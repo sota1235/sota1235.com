@@ -1,7 +1,7 @@
 ---
 import FilterIcon from './icons/FilterIcon.astro'
 import { countBlogTags } from '../utils/blog'
-import { blogListPath, type BlogTag } from '../utils/blogTags'
+import { blogListPath, blogTagNames, type BlogTag } from '../utils/blogTags'
 
 type Props = {
   current?: BlogTag
@@ -9,7 +9,11 @@ type Props = {
 
 const { current } = Astro.props
 
-const tags = [...(await countBlogTags())].sort(([, a], [, b]) => b - a)
+// 記事数が同じタグは、定義した順に並べる
+const tags = [...(await countBlogTags())].sort(
+  ([a, countA], [b, countB]) =>
+    countB - countA || blogTagNames.indexOf(a) - blogTagNames.indexOf(b)
+)
 const items: { tag?: BlogTag; count?: number }[] = [
   {},
   ...tags.map(([tag, count]) => ({ tag, count })),
@@ -53,6 +57,12 @@ const items: { tag?: BlogTag; count?: number }[] = [
     ))}
   </ul>
 </nav>
+<script>
+  // 戻るボタンで復元されたページで、開いたままにしない
+  window.addEventListener('pagehide', () =>
+    document.getElementById('blogTagFilter')?.hidePopover?.()
+  )
+</script>
 <style>
   /* 対応していないブラウザでは、画面の中央に開く */
   @supports (position-area: block-end) {
