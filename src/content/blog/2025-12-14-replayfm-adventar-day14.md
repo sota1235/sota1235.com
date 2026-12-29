@@ -1,7 +1,7 @@
 ---
 title: '記事紹介 / Mitigating prompt injection attacks with a layered defense strategy'
 description: 'Replay.fm #40で紹介した記事の紹介です'
-tag: [replayfm]
+tags: [replayfm]
 pubDate: '2025/12/14'
 ---
 

@@ -1,6 +1,8 @@
 ---
 import ExternalLinkIcon from './icons/ExternalLinkIcon.astro'
 import FormattedDate from './FormattedDate.astro'
+import TagLinks from './TagLinks.astro'
+import type { BlogTag } from '../utils/blogTags'
 import { externalLinkProps, isExternal } from '../utils/link'
 
 type Props = {
@@ -8,43 +10,54 @@ type Props = {
   title: string
   date: Date
   source?: string
+  tags?: BlogTag[]
   variant?: 'page' | 'section'
 }
 
-const { href, title, date, source, variant = 'page' } = Astro.props
+const { href, title, date, source, tags = [], variant = 'page' } = Astro.props
 
 const variants = {
-  page: { link: 'text-xl md:flex-row md:text-2xl', date: 'w-[150px]' },
-  section: { link: 'text-xl lg:flex-row', date: 'w-44' },
+  page: {
+    row: 'grid-cols-[auto_1fr] gap-x-4 border-b border-line py-3 text-lg first:border-t md:grid-cols-[7.5rem_1fr_auto] md:py-3.5 md:text-xl',
+    date: 'text-sm/6 font-medium text-ink-muted md:text-xl/7 md:font-bold md:text-ink',
+    link: 'col-span-2 row-start-2 md:col-span-1 md:col-start-2 md:row-start-1',
+  },
+  section: {
+    row: 'border-b-2 border-line-strong py-6 text-xl first:border-t-2 lg:grid-cols-[11rem_1fr]',
+    date: '',
+    link: '',
+  },
 }
 ---
 
-<li class="border-b-2 border-line-strong py-6 first:border-t-2">
+<li class:list={['relative grid font-bold text-ink', variants[variant].row]}>
+  <div class={variants[variant].date}>
+    <FormattedDate date={date} />
+  </div>
   <a
     href={href}
     class:list={[
-      'group flex flex-col font-bold text-ink',
+      'group min-w-0 after:absolute after:inset-0',
       variants[variant].link,
     ]}
     {...externalLinkProps(href)}
   >
-    <FormattedDate
-      date={date}
-      className={`shrink-0 ${variants[variant].date}`}
-    />
-    <div class="flex min-w-0 flex-col gap-1">
-      <p class="group-hover:text-accent dark:group-hover:underline">
-        {title}
-        {isExternal(href) && !source && (
-          <ExternalLinkIcon className="ml-1 inline h-3 w-3 fill-current" />
-        )}
-      </p>
-      {source && (
-        <p class="text-lg text-accent md:text-xl">
-          (Post at {source})
-          <ExternalLinkIcon className="ml-1 inline h-3 w-3 fill-current" />
-        </p>
+    <p class="group-hover:text-accent dark:group-hover:underline">
+      {title}
+      {isExternal(href) && !source && (
+        <ExternalLinkIcon className="ml-1 inline h-3 w-3 fill-current" />
       )}
-    </div>
+    </p>
+    {source && (
+      <p class="text-base text-accent">
+        (Post at {source})
+        <ExternalLinkIcon className="ml-1 inline h-3 w-3 fill-current" />
+      </p>
+    )}
   </a>
+  {tags.length > 0 && (
+    <div class="pointer-events-none relative col-start-2 row-start-1 md:col-start-3 md:max-w-60">
+      <TagLinks tags={tags} align="end" size="small" />
+    </div>
+  )}
 </li>

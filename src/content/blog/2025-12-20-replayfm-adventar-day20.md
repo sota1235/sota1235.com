@@ -1,7 +1,7 @@
 ---
 title: '記事紹介 / 閲覧履歴があってもリンクの色が変わらないケースについて|blog.jxck.io'
 description: 'Replay.fm #32で紹介した記事の紹介です'
-tag: [replayfm]
+tags: [replayfm]
 pubDate: '2025/12/20'
 ---
 

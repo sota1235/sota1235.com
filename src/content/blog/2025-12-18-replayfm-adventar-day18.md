@@ -1,7 +1,7 @@
 ---
 title: '記事紹介 / Web3開発者をねらったハッキング手口の全て（わたしは全て抜かれました...）'
 description: 'Replay.fm #25で紹介した記事の紹介です'
-tag: [replayfm]
+tags: [replayfm]
 pubDate: '2025/12/18'
 ---
 

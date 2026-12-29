@@ -1,7 +1,7 @@
 ---
 title: '記事紹介 / ブラウザのレガシー・独自機能を愛でる-Firefoxの脆弱性4選- / Browser Crash Club #1'
 description: 'Replay.fm #32で紹介した記事の紹介です'
-tag: [replayfm]
+tags: [replayfm]
 pubDate: '2025/12/10'
 ---
 

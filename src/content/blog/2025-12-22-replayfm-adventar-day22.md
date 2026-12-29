@@ -1,7 +1,7 @@
 ---
 title: '記事紹介 / 日米で裁判ラッシュ、生成AIと「著作権」めぐる攻防広がる…福井健策弁護士が「視点」解説'
 description: 'Replay.fm #52で紹介した記事の紹介です'
-tag: [replayfm]
+tags: [replayfm]
 pubDate: '2025/12/22'
 ---
 

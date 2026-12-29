@@ -1,7 +1,7 @@
 ---
 title: 'Replay.fmを始めて1年経った'
 description: 'Replay.fmを始めて1年経った'
-tag: [podcast,security]
+tags: [podcast,security]
 pubDate: '2025/09/11'
 ---
 

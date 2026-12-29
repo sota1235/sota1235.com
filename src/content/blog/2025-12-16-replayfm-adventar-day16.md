@@ -1,7 +1,7 @@
 ---
 title: '記事紹介 / Salesloft Trust Portal'
 description: 'Replay.fm #52で紹介した記事の紹介です'
-tag: [replayfm]
+tags: [replayfm]
 pubDate: '2025/12/16'
 ---
 
