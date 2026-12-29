@@ -1,7 +1,7 @@
 ---
 title: '記事紹介 / サイバー犯罪を支える「レジデンシャルプロキシ」の台頭 | トレンドマイクロ'
 description: 'Replay.fm #42で紹介した記事の紹介です'
-tag: [replayfm]
+tags: [replayfm]
 pubDate: '2025/12/12'
 ---
 

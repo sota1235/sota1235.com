@@ -1,7 +1,7 @@
 ---
 title: "記事紹介 / Google fixes flaw that could unmask YouTube users' email addresses"
 description: 'Replay.fm #23で紹介した記事の紹介です'
-tag: [replayfm]
+tags: [replayfm]
 pubDate: '2025/12/08'
 ---
 

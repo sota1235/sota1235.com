@@ -1,7 +1,7 @@
 ---
 title: '記事紹介 / GitHub Actions Supply Chain Attack: A Targeted Attack on Coinbase Expanded to the Widespread tj-actions/changed-files Incident: Threat Assessment'
 description: 'Replay.fm #30で紹介した記事の紹介です'
-tag: [replayfm]
+tags: [replayfm]
 pubDate: '2025/12/24'
 ---
 

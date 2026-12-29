@@ -1,7 +1,7 @@
 ---
 title: '記事紹介 / 閲覧者自身の操作によりマルウエア感染を狙う攻撃 ClickFix についてまとめてみた'
 description: 'Replay.fm #29で紹介した記事の紹介です'
-tag: [replayfm]
+tags: [replayfm]
 pubDate: '2025/12/02'
 ---
 

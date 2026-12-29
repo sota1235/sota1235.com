@@ -1,7 +1,7 @@
 ---
 title: '「サイバー 攻撃その瞬間社長の決定」を読んだ'
 description: '「サイバー 攻撃その瞬間社長の決定」を読んだ感想をつらつらと。'
-tag: [security]
+tags: [security]
 pubDate: '2025/09/14'
 ---
 

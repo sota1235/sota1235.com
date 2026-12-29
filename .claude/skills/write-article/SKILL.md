@@ -64,13 +64,13 @@ node ${CLAUDE_SKILL_DIR}/scripts/corpus.mjs
 ---
 title: '記事タイトル'
 description: '記事の内容を1文で'
-tag: [関連タグ]
+tags: [関連タグ]
 pubDate: 'YYYY/MM/DD'
 draft: true
 ---
 ```
 
-`tag` は過去記事で使っているものから選び、合うものがなければ足す。製品名、書名、URLは検索して正式なものにする。見つからなければTODOにする。
+`tags` は `src/utils/blogTags.ts` にあるものから選び、合うものがなければそこに足す。製品名、書名、URLは検索して正式なものにする。見つからなければTODOにする。
 
 ## 5. チェックを頼む
 

@@ -1,7 +1,7 @@
 ---
 title: '記事紹介 / An important update (and apology) on our PoisonSeed blog'
 description: 'Replay.fm #46で紹介した記事の紹介です'
-tag: [replayfm]
+tags: [replayfm]
 pubDate: '2025/12/04'
 ---
 
