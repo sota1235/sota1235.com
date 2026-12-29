@@ -28,6 +28,20 @@ for (const colorScheme of ['light', 'dark'] as const) {
       })
     }
 
+    test('should not have accessibility violations on the tag filter of /blog', async ({
+      page,
+    }) => {
+      await page.goto('/blog')
+      await page.getByRole('button', { name: 'タグで絞り込む' }).click()
+      await expect(page.getByRole('navigation', { name: 'タグ' })).toBeVisible()
+
+      const accessibilityScanResults = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .analyze()
+
+      expect(accessibilityScanResults.violations).toEqual([])
+    })
+
     test('should not have accessibility violations on the list view of /live', async ({
       page,
     }) => {

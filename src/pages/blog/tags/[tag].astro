@@ -1,10 +1,11 @@
 ---
-import BlogTagNav from '../../../components/BlogTagNav.astro'
+import BlogTagFilter from '../../../components/BlogTagFilter.astro'
 import PageTitle from '../../../components/PageTitle.astro'
 import PostRow from '../../../components/PostRow.astro'
+import TextLink from '../../../components/TextLink.astro'
 import Layout from '../../../layouts/Layout.astro'
 import { countBlogTags, getBlogPosts } from '../../../utils/blog'
-import { blogTags } from '../../../utils/blogTags'
+import { blogListPath, blogTags } from '../../../utils/blogTags'
 
 export const getStaticPaths = async () =>
   [...(await countBlogTags()).keys()].map((tag) => ({
@@ -20,9 +21,22 @@ const posts = (await getBlogPosts())
 ---
 
 <Layout title={`BLOG - ${tag}`} description={`Blog posts tagged ${tag}`}>
-  <PageTitle>BLOG</PageTitle>
-  <BlogTagNav current={tag} />
-  <ul class="my-15">
+  <div class="relative">
+    <PageTitle>BLOG</PageTitle>
+    <div class="absolute inset-y-0 right-0 flex items-center">
+      <BlogTagFilter current={tag} />
+    </div>
+  </div>
+  <div class="mb-4 flex items-center justify-between gap-4">
+    <h2 class="text-xl font-bold text-ink md:text-2xl">
+      #{tag}
+      <span class="ml-1 text-base font-normal text-ink-muted">
+        {posts.length}件
+      </span>
+    </h2>
+    <TextLink href={blogListPath()}>絞り込みを解除</TextLink>
+  </div>
+  <ul>
     {posts.map((post) => (
       <PostRow
         href={`/blog/${post.id}/`}

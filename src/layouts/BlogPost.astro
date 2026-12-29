@@ -21,7 +21,7 @@ const { data, ...rest } = Astro.props
       <a href={`/blog/${rest.id}`}>
         <PageTitle size="post">{data.title}</PageTitle>
       </a>
-      <TagLinks tags={data.tags} align="center" />
+      <TagLinks tags={data.tags} />
     </div>
     <article class="prose prose-sm max-w-none list-inside md:prose-base prose-h1:my-8 prose-inline-code:mx-1 prose-inline-code:rounded-xs prose-inline-code:bg-accent-soft prose-inline-code:p-0.5 prose-inline-code:text-ink prose-inline-code:before:content-none prose-inline-code:after:content-none prose-code-link:decoration-ink">
       <slot />

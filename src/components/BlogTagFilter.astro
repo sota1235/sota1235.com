@@ -1,0 +1,66 @@
+---
+import FilterIcon from './icons/FilterIcon.astro'
+import { countBlogTags } from '../utils/blog'
+import { blogListPath, type BlogTag } from '../utils/blogTags'
+
+type Props = {
+  current?: BlogTag
+}
+
+const { current } = Astro.props
+
+const tags = [...(await countBlogTags())].sort(([, a], [, b]) => b - a)
+const items: { tag?: BlogTag; count?: number }[] = [
+  {},
+  ...tags.map(([tag, count]) => ({ tag, count })),
+]
+---
+
+<button
+  type="button"
+  popovertarget="blogTagFilter"
+  aria-label={current ? `タグで絞り込む（今は${current}）` : 'タグで絞り込む'}
+  class:list={[
+    'flex h-11 w-11 cursor-pointer items-center justify-center border-b-2 text-ink hover:opacity-100',
+    current ? 'border-line-strong' : 'border-transparent opacity-70',
+  ]}
+>
+  <FilterIcon className="h-6 w-6 fill-current" />
+</button>
+<nav
+  id="blogTagFilter"
+  popover
+  aria-label="タグ"
+  class="w-[calc(100vw-2rem)] max-w-md rounded-lg border border-line-strong bg-surface p-4"
+>
+  <ul class="flex flex-wrap gap-x-2">
+    {items.map(({ tag, count }) => (
+      <li>
+        <a
+          href={blogListPath(tag)}
+          aria-current={tag === current ? 'true' : undefined}
+          class:list={[
+            'flex min-h-11 items-center gap-1 px-1.5 font-bold underline-offset-6 hover:text-accent hover:underline',
+            tag === current ? 'text-accent underline' : 'text-ink',
+          ]}
+        >
+          {tag ?? 'All'}
+          {count && (
+            <span class="text-sm font-normal text-ink-muted">{count}</span>
+          )}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+<style>
+  /* 対応していないブラウザでは、画面の中央に開く */
+  @supports (position-area: block-end) {
+    [popover] {
+      inset: auto;
+      margin: 0.5rem 0 0;
+      position-area: block-end span-inline-start;
+      position-try-fallbacks: flip-block;
+    }
+  }
+</style>
