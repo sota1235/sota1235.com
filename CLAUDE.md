@@ -63,7 +63,7 @@ All collections are defined with Zod schemas in `src/content.config.ts`.
 ### Page Structure
 
 - **Dynamic routes**: `/blog/[slug]/` renders individual blog posts
-- **Blog tags**: `/blog/tags/[tag]/` lists the posts with one tag. `BlogTagNav` shows only tags used by 2 or more posts
+- **Blog tags**: `/blog/tags/[tag]/` lists the posts with one tag. `BlogTagNav` shows tags used by 2 or more posts, plus the tag being viewed
 - **Job history**: `/biography/[slug]/` renders each company from the `jobs` collection. `/biography` shows them as a timeline
 - **Lives**: `/live/[...path]` lists the `lives` collection, 24 per page. `/live/<kind>` filters by kind and `/live/2`, `/live/<kind>/2` are later pages
 - **OGP images**: `/blog/[slug]/ogp.png.ts` dynamically generates Open Graph images using `@vercel/og`
@@ -133,7 +133,7 @@ Uses **pnpm** (version pinned by `packageManager` in package.json)
 The CI pipeline (`.github/workflows/ci.yml`) enforces:
 1. **Linting**: Prettier formatting check
 2. **Type checking**: `astro check` for type safety
-3. **Accessibility**: Playwright + axe-core (WCAG 2.1 AA) on built site (checks /, /biography, /biography/10x, /blog, /live)
+3. **Accessibility**: Playwright + axe-core (WCAG 2.1 AA) on built site (checks /, /biography, /biography/10x, /blog, /blog/tags/javascript, /live)
 4. **Performance**: Lighthouse CI with preset thresholds
 
 ## Key Technical Details

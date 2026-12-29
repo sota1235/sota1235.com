@@ -9,7 +9,12 @@ const blog = defineCollection({
     description: z.string(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
-    tags: z.array(z.enum(blogTagNames)).default([]),
+    tags: z
+      .array(z.enum(blogTagNames))
+      .refine((tags) => new Set(tags).size === tags.length, {
+        message: 'tags は重複なく並べる',
+      })
+      .default([]),
     draft: z.boolean().default(false),
   }),
 })
