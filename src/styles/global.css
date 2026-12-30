@@ -68,6 +68,10 @@ html {
   font-size: 1.7rem;
 }
 
+.prose {
+  overflow-wrap: break-word;
+}
+
 .prose iframe {
   max-width: 100%;
 }
