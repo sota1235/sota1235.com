@@ -4,15 +4,11 @@ import PageTitle from '../components/PageTitle.astro'
 import type { CollectionEntry } from 'astro:content'
 import AuthorCard from '../components/AuthorCard.astro'
 import FormattedDate from '../components/FormattedDate.astro'
-import PostRow from '../components/PostRow.astro'
-import SectionTitle from '../components/SectionTitle.astro'
 import TagLinks from '../components/TagLinks.astro'
-import { getRelatedPosts } from '../utils/blog'
 
 type Props = CollectionEntry<'blog'>
 
 const { data, ...rest } = Astro.props
-const relatedPosts = await getRelatedPosts(Astro.props)
 ---
 
 <Layout
@@ -32,20 +28,7 @@ const relatedPosts = await getRelatedPosts(Astro.props)
     <article class="prose prose-sm max-w-none list-inside md:prose-base prose-h1:my-8 prose-inline-code:mx-1 prose-inline-code:rounded-xs prose-inline-code:bg-accent-soft prose-inline-code:p-0.5 prose-inline-code:text-ink prose-inline-code:before:content-none prose-inline-code:after:content-none prose-code-link:decoration-ink">
       <slot />
     </article>
-    <section class="mt-12 border-t-2 border-line-strong md:mt-20">
-      <SectionTitle>READ NEXT</SectionTitle>
-      <ul>
-        {relatedPosts.map((post) => (
-          <PostRow
-            href={`/blog/${post.id}/`}
-            title={post.data.title}
-            date={post.data.pubDate}
-            tags={post.data.tags}
-          />
-        ))}
-      </ul>
-    </section>
-    <div class="mt-12 md:mt-20">
+    <div class="mt-12 border-t-2 border-line-strong pt-8 md:mt-20 md:pt-12">
       <AuthorCard />
     </div>
     <img

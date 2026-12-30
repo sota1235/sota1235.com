@@ -63,7 +63,7 @@ All collections are defined with Zod schemas in `src/content.config.ts`.
 ### Page Structure
 
 - **Dynamic routes**: `/blog/[slug]/` renders individual blog posts
-- **Below a post**: `src/layouts/BlogPost.astro` shows three related posts (`getRelatedPosts` in `src/utils/blog.ts`: same tag and closest date first, then the latest posts), `AuthorCard` and the giraffe picture
+- **Below a post**: `src/layouts/BlogPost.astro` shows `AuthorCard` and the giraffe picture
 - **Blog lists**: `/blog/[...path]` lists posts, 20 per page. `/blog/tags/<tag>/` filters by tag. `/blog/page/2/` and `/blog/tags/<tag>/page/2/` are later pages. `BlogTagFilter` opens the list of tags
 - **Job history**: `/biography/[slug]/` renders each company from the `jobs` collection. `/biography` shows them as a timeline
 - **Lives**: `/live/[...path]` lists the `lives` collection, 24 per page. `/live/<kind>` filters by kind and `/live/2`, `/live/<kind>/2` are later pages
