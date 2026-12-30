@@ -71,3 +71,12 @@ html {
 .prose iframe {
   max-width: 100%;
 }
+
+.prose iframe[src*='speakerdeck.com/player'] {
+  height: auto;
+  aspect-ratio: 710 / 399;
+}
+
+.prose iframe[src*='speakerdeck.com/player'][height='596'] {
+  aspect-ratio: 710 / 596;
+}
