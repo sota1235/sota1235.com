@@ -1,0 +1,94 @@
+---
+import { getCollection } from 'astro:content'
+import BlogTagFilter from '../../components/BlogTagFilter.astro'
+import PageTitle from '../../components/PageTitle.astro'
+import Pagination from '../../components/Pagination.astro'
+import PostRow from '../../components/PostRow.astro'
+import TextLink from '../../components/TextLink.astro'
+import Layout from '../../layouts/Layout.astro'
+import { countBlogTags, getBlogPosts } from '../../utils/blog'
+import { blogListPath } from '../../utils/blogTags'
+
+export const getStaticPaths = async () => {
+  const pageSize = 20
+  const posts = [
+    ...(await getBlogPosts()),
+    ...(await getCollection('companyBlog')),
+  ].sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+
+  const tags = [undefined, ...(await countBlogTags()).keys()]
+  return tags.flatMap((tag) => {
+    const matched = tag
+      ? posts.filter(
+          (post) => post.collection === 'blog' && post.data.tags.includes(tag)
+        )
+      : posts
+    const last = Math.max(Math.ceil(matched.length / pageSize), 1)
+    return Array.from({ length: last }, (_, index) => ({
+      params: {
+        path:
+          blogListPath(tag, index + 1).replace(/^\/blog\/|\/$/g, '') ||
+          undefined,
+      },
+      props: {
+        tag,
+        page: index + 1,
+        last,
+        total: matched.length,
+        posts: matched.slice(index * pageSize, (index + 1) * pageSize),
+      },
+    }))
+  })
+}
+
+const { tag, page, last, total, posts } = Astro.props
+
+const title = ['BLOG', tag, page > 1 && `${page}ページ目`]
+  .filter(Boolean)
+  .join(' - ')
+---
+
+<Layout
+  title={title}
+  description={tag ? `Blog posts tagged ${tag}` : 'Blog list page'}
+>
+  <div class="relative">
+    <PageTitle>BLOG</PageTitle>
+    <div class="absolute inset-y-0 right-0 flex items-center">
+      <BlogTagFilter current={tag} />
+    </div>
+  </div>
+  {tag && (
+    <div class="mb-4 flex items-center justify-between gap-4">
+      <h2 class="text-xl font-bold text-ink md:text-2xl">
+        #{tag}
+        <span class="ml-1 text-base font-normal text-ink-muted">{total}件</span>
+      </h2>
+      <TextLink href={blogListPath()}>絞り込みを解除</TextLink>
+    </div>
+  )}
+  <ul>
+    {posts.map((post) =>
+      post.collection === 'blog' ? (
+        <PostRow
+          href={`/blog/${post.id}/`}
+          title={post.data.title}
+          date={post.data.pubDate}
+          tags={post.data.tags}
+        />
+      ) : (
+        <PostRow
+          href={post.data.link}
+          title={post.data.title}
+          date={post.data.pubDate}
+          source={post.data.company}
+        />
+      )
+    )}
+  </ul>
+  <Pagination
+    current={page}
+    last={last}
+    toPath={(target) => blogListPath(tag, target)}
+  />
+</Layout>

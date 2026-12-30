@@ -32,5 +32,7 @@ export type BlogTag = keyof typeof blogTags
 
 export const blogTagNames = Object.keys(blogTags) as BlogTag[]
 
-export const blogListPath = (tag?: BlogTag) =>
-  tag ? `/blog/tags/${blogTags[tag]}/` : '/blog/'
+export const blogListPath = (tag?: BlogTag, page = 1) =>
+  ['/blog/', tag && `tags/${blogTags[tag]}/`, page > 1 && `page/${page}/`]
+    .filter(Boolean)
+    .join('')
