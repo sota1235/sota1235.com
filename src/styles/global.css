@@ -67,3 +67,7 @@ html {
 .prose h1 {
   font-size: 1.7rem;
 }
+
+.prose iframe {
+  max-width: 100%;
+}
