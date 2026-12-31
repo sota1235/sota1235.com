@@ -1,0 +1,27 @@
+---
+import Text from './Text.astro'
+import TextLink from './TextLink.astro'
+---
+
+<section aria-label="書いた人" class="flex items-start gap-4 md:gap-6">
+  <img
+    src="/biography_2d.webp"
+    alt=""
+    width="400"
+    height="400"
+    loading="lazy"
+    class="h-18 w-18 shrink-0 rounded-full border border-line bg-jacket-white object-contain p-2 md:h-24 md:w-24 md:p-3"
+  />
+  <div class="min-w-0">
+    <p class="mb-1 text-lg font-bold text-ink md:text-xl">
+      Sota Sugiura
+      <span class="ml-1 text-sm font-normal text-ink-muted">@sota1235</span>
+    </p>
+    <Text variant="detail">
+      ソフトウェアエンジニアでありつつ、現在はセキュリティエンジニアとして邁進中。課題解決に集中したいマン。音楽がとても好き。
+    </Text>
+    <p class="mt-2 text-sm text-ink md:text-base">
+      <TextLink href="/biography">プロフィールを見る</TextLink>
+    </p>
+  </div>
+</section>

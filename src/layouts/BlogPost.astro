@@ -2,6 +2,7 @@
 import Layout from './Layout.astro'
 import PageTitle from '../components/PageTitle.astro'
 import type { CollectionEntry } from 'astro:content'
+import AuthorCard from '../components/AuthorCard.astro'
 import FormattedDate from '../components/FormattedDate.astro'
 import TagLinks from '../components/TagLinks.astro'
 
@@ -14,6 +15,7 @@ const { data, ...rest } = Astro.props
   title={data.title}
   description={data.description}
   image={`/blog/${rest.id}/ogp.png`}
+  pageEnd="compact"
 >
   <div class="mx-auto max-w-3xl">
     <div class="my-[30px] text-2xl font-bold text-ink md:my-[60px]">
@@ -26,6 +28,17 @@ const { data, ...rest } = Astro.props
     <article class="prose prose-sm max-w-none list-inside md:prose-base prose-h1:my-8 prose-inline-code:mx-1 prose-inline-code:rounded-xs prose-inline-code:bg-accent-soft prose-inline-code:p-0.5 prose-inline-code:text-ink prose-inline-code:before:content-none prose-inline-code:after:content-none prose-code-link:decoration-ink">
       <slot />
     </article>
+    <div class="mt-12 border-t-2 border-line-strong pt-8 md:mt-20 md:pt-12">
+      <AuthorCard />
+    </div>
+    <img
+      src="/giraffes.webp"
+      alt="THAT'S ALL! の文字と、ハイタッチする2頭のキリン"
+      width="320"
+      height="240"
+      loading="lazy"
+      class="mx-auto mt-20 h-15 w-20 md:mt-30"
+    />
   </div>
 </Layout>
 <style is:global>

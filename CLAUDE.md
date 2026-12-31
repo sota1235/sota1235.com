@@ -63,6 +63,7 @@ All collections are defined with Zod schemas in `src/content.config.ts`.
 ### Page Structure
 
 - **Dynamic routes**: `/blog/[slug]/` renders individual blog posts
+- **Below a post**: `src/layouts/BlogPost.astro` shows `AuthorCard` and the giraffe picture
 - **Blog lists**: `/blog/[...path]` lists posts, 20 per page. `/blog/tags/<tag>/` filters by tag. `/blog/page/2/` and `/blog/tags/<tag>/page/2/` are later pages. `BlogTagFilter` opens the list of tags
 - **Job history**: `/biography/[slug]/` renders each company from the `jobs` collection. `/biography` shows them as a timeline
 - **Lives**: `/live/[...path]` lists the `lives` collection, 24 per page. `/live/<kind>` filters by kind and `/live/2`, `/live/<kind>/2` are later pages
@@ -99,6 +100,7 @@ All collections are defined with Zod schemas in `src/content.config.ts`.
 | ライブの種類の切り替え | `LiveKindNav` |
 | 記事のタグでの絞り込み（題の右のアイコン） | `BlogTagFilter` |
 | 記事に付いたタグ | `TagLinks` |
+| 記事の下の自己紹介 | `AuthorCard` |
 | ページ送り | `Pagination` |
 | 補足 | `Note` |
 
@@ -107,7 +109,7 @@ All collections are defined with Zod schemas in `src/content.config.ts`.
 - ダークモードは端末の設定（`prefers-color-scheme`）に合わせて切り替わる。トークンの値が紺の地用に変わるので、部品はそのまま使える。暗いときだけの指定は `dark:` で書く。`accent` は文字の白と近いので、ホバーと現在地が色だけで決まる箇所には `dark:` で下線（アイコンは透明度）も付ける
 - `className` でサイズや色を上書きしない。渡すのは余白などの置き場所の調整だけにし、違う見た目が要るならvariantを足す
 - ヘッダーの項目は `Header.astro` の `navItems` に、SNSのリンクは `SnsLinks.astro` の `snsLinks` に足す
-- ページ末尾の余白は `Layout` が持つ
+- ページ末尾の余白は `Layout` が持つ（`pageEnd`。記事ページのように末尾に絵を置くときは `compact`）
 
 ### Markdown Processing
 
@@ -132,7 +134,7 @@ Uses **pnpm** (version pinned by `packageManager` in package.json)
 The CI pipeline (`.github/workflows/ci.yml`) enforces:
 1. **Linting**: Prettier formatting check
 2. **Type checking**: `astro check` for type safety
-3. **Accessibility**: Playwright + axe-core (WCAG 2.1 AA) on built site (checks /, /biography, /biography/10x, /blog, /blog/tags/javascript, /live)
+3. **Accessibility**: Playwright + axe-core (WCAG 2.1 AA) on built site (checks /, /biography, /biography/10x, /blog, /blog/tags/javascript, /blog/2026-10-25-my-own-incident-db, /live)
 4. **Performance**: Lighthouse CI with preset thresholds
 
 ## Key Technical Details

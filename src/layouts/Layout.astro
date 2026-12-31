@@ -9,6 +9,7 @@ interface Props {
   description: string
   image?: string
   width?: 'normal' | 'wide'
+  pageEnd?: 'normal' | 'compact'
 }
 
 const {
@@ -16,11 +17,17 @@ const {
   description,
   image = '/ogp.webp',
   width = 'normal',
+  pageEnd = 'normal',
 } = Astro.props
 
 const widths = {
   normal: 'max-w-4xl px-4 lg:px-0',
   wide: 'max-w-322 px-4 lg:px-16',
+}
+
+const pageEnds = {
+  normal: 'pb-page-end',
+  compact: 'pb-20 md:pb-30',
 }
 ---
 
@@ -72,7 +79,7 @@ const widths = {
 
   <body>
     <Header />
-    <main class:list={['mx-auto pb-page-end', widths[width]]}>
+    <main class:list={['mx-auto', widths[width], pageEnds[pageEnd]]}>
       <slot />
     </main>
   </body>

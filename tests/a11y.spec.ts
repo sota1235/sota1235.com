@@ -7,6 +7,7 @@ const urls = [
   '/biography/10x',
   '/blog',
   '/blog/tags/javascript',
+  '/blog/2026-10-25-my-own-incident-db',
   '/live',
 ]
 
