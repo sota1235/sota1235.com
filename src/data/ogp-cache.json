@@ -108,12 +108,27 @@
     "ogImageAlt": "閲覧者自身の操作によりマルウエア感染を狙う攻撃 ClickFix についてまとめてみた - piyolog",
     "url": "https://piyolog.hatenadiary.jp/entry/2025/03/27/022634"
   },
+  "https://product.10x.co.jp/entry/2026/12/16/223450": {
+    "title": "AIでセキュリティチームのお仕事を加速させる - 10X Product Blog",
+    "description": "はじめに こんにちは、こんばんは、セキュリティチームの@sota1235です。 この記事は、10Xアドベントカレンダー 2026の16日目の記事です。 今年の10Xアドベントカレンダーの共通テーマは「☃️この季節に恋しくなる、スーパーで買える私のイチオシ」です。 私のイチオシは「スープDELIまるごと1個分完熟トマトのスープパスタ」です！忙しい朝にさっと食べられるしポカポカするので重宝してます。 さて、今回はセキュリティチームの一員として働く中で防御面においてAIをどう活用するとよいのかについて考えていることと実践していることを書こうと思います。 2026/12/16時点で考えてることですし、…",
+    "faviconSrc": "https://www.google.com/s2/favicons?domain=https://product.10x.co.jp/entry/2026/12/16/223450",
+    "ogImageSrc": "https://cdn.image.st-hatena.com/image/scale/cf6763a24cb1a17e189506ad207532732ace9fd2/backend=imagemagick;version=1;width=1300/https%3A%2F%2Fcdn-ak.f.st-hatena.com%2Fimages%2Ffotolife%2Fs%2Fsota1235%2F20261216%2F20261216221452.png",
+    "ogImageAlt": "AIでセキュリティチームのお仕事を加速させる - 10X Product Blog",
+    "url": "https://product.10x.co.jp/entry/2026/12/16/223450"
+  },
   "https://scrapbox.io/sota1235public/2025%E5%B9%B4_%E3%83%A9%E3%82%A4%E3%83%96%E5%8F%82%E6%88%A6%E6%AD%B4": {
     "title": "2025年 ライブ参戦歴 - きりん屋",
     "description": "1月 25日 the pilloews@なんばHatch 2月 22日 Love Like Rock@Zepp Osaka Bayside 3月 2日 9mm parabellum bullet@Zepp Osaka Bayside 4月 27日 FINLANDS@大阪ANIMA 6月 10日 ROTTENGRAFFTY@KBSホール 8月 1日 Base Ball Bear x Galileo",
     "faviconSrc": "https://www.google.com/s2/favicons?domain=https://scrapbox.io/sota1235public/2025%E5%B9%B4_%E3%83%A9%E3%82%A4%E3%83%96%E5%8F%82%E6%88%A6%E6%AD%B4",
     "ogImageSrc": "https://gyazo.com/e2f55b5d50d79aa7c9c2833c7bbedc44/max_size/2000",
     "url": "https://scrapbox.io/sota1235public/2025%E5%B9%B4_%E3%83%A9%E3%82%A4%E3%83%96%E5%8F%82%E6%88%A6%E6%AD%B4"
+  },
+  "https://scrapbox.io/sota1235public/2026%E5%B9%B4_%E3%83%A9%E3%82%A4%E3%83%96%E5%8F%82%E6%88%A6%E6%AD%B4": {
+    "title": "2026年 ライブ参戦歴 - きりん屋",
+    "description": "3月 11日 ちゃんみな@大阪城ホール 12日 Love Like Pop vol.25@びわ湖ホール 5月 21日 ULTRA MISSION@大阪城ホール 23日 LLP25@京都ロームシアター 6月 4日 Base Ball Bear@京都磔磔 8月 30日 RUSH BALL 9月 13日 サカナクション@大阪城ホール 10月 6日 ロットン@KYOTO MUSE 29日 ASIAN K",
+    "faviconSrc": "https://www.google.com/s2/favicons?domain=https://scrapbox.io/sota1235public/2026%E5%B9%B4_%E3%83%A9%E3%82%A4%E3%83%96%E5%8F%82%E6%88%A6%E6%AD%B4",
+    "ogImageSrc": "https://gyazo.com/e2f55b5d50d79aa7c9c2833c7bbedc44/max_size/2000",
+    "url": "https://scrapbox.io/sota1235public/2026%E5%B9%B4_%E3%83%A9%E3%82%A4%E3%83%96%E5%8F%82%E6%88%A6%E6%AD%B4"
   },
   "https://security.googleblog.com/2025/06/mitigating-prompt-injection-attacks.html": {
     "title": "Mitigating prompt injection attacks with a layered defense strategy",
@@ -141,6 +156,13 @@
     "faviconSrc": "https://www.google.com/s2/favicons?domain=https://sota1235.com/blog/2023-12-31-131122/",
     "ogImageSrc": "https://sota1235.com/blog/2023-12-31-131122/ogp.png",
     "url": "https://sota1235.com/blog/2023-12-31-131122/"
+  },
+  "https://sota1235.com/blog/2026-01-05-2025_recap/": {
+    "title": "2025年振り返り",
+    "description": "2025年の振り返り",
+    "faviconSrc": "https://www.google.com/s2/favicons?domain=https://sota1235.com/blog/2026-01-05-2025_recap/",
+    "ogImageSrc": "https://sota1235.com/blog/2026-01-05-2025_recap/ogp.png",
+    "url": "https://sota1235.com/blog/2026-01-05-2025_recap/"
   },
   "https://sota1235.com/blog/about-replay-fm/": {
     "title": "Replay.fmというPodcastを始めました",
@@ -186,6 +208,13 @@
     "ogImageAlt": "Anthropic logo",
     "url": "https://www.anthropic.com/news/disrupting-AI-espionage"
   },
+  "https://www.diamond.co.jp/book/9784478117859.html": {
+    "title": "最高を超える",
+    "description": "組織を変革し、成長や規模を最大化するために必要な成長哲学とは？",
+    "faviconSrc": "https://www.google.com/s2/favicons?domain=https://www.diamond.co.jp/book/9784478117859.html",
+    "ogImageSrc": "https://www.diamond.co.jp/book/p74hs00000004o3h-img/9784478117859_ogp.jpg",
+    "url": "https://www.diamond.co.jp/book/9784478117859.html"
+  },
   "https://www.driftbreach.com/": {
     "title": "Salesloft Drift Breach - Track the Salesforce Incident",
     "description": "Up-to-date list of organizations impacted by the Salesloft Drift OAuth token compromise targeting Salesforce customers.",
@@ -207,6 +236,13 @@
     "faviconSrc": "https://www.google.com/s2/favicons?domain=https://www.helpnetsecurity.com/2026/04/16/nist-national-vulnerability-database-nvd-enrichment/",
     "ogImageSrc": "https://img.helpnetsecurity.com/wp-content/uploads/2024/04/03121316/nist_nvd-1500.webp",
     "url": "https://www.helpnetsecurity.com/2026/04/16/nist-national-vulnerability-database-nvd-enrichment/"
+  },
+  "https://www.nintendo.com/jp/games/switch2/aa9ja/index.html?srsltid=AY6E960c6Xad3IP4nuqYaloLb-FpQJIlG9oD49dtIun5zZZFcSXkdPxx": {
+    "title": "ゼルダの伝説 時のオカリナ | Nintendo Switch 2 | 任天堂",
+    "description": "時を超え、少年は勇者に。 2026年11月5日（木）発売、Nintendo Switch 2『ゼルダの伝説 時のオカリナ』の公式サイトです。",
+    "faviconSrc": "https://www.google.com/s2/favicons?domain=https://www.nintendo.com/jp/games/switch2/aa9ja/index.html?srsltid=AY6E960c6Xad3IP4nuqYaloLb-FpQJIlG9oD49dtIun5zZZFcSXkdPxx",
+    "ogImageSrc": "https://www.nintendo.com/jp/games/switch2/aa9ja/sns.png",
+    "url": "https://www.nintendo.com/jp/games/switch2/aa9ja/index.html?srsltid=AY6E960c6Xad3IP4nuqYaloLb-FpQJIlG9oD49dtIun5zZZFcSXkdPxx"
   },
   "https://www.salesloft.com/security-compliance": {
     "title": "Security & Compliance | Salesloft",
