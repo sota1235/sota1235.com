@@ -41,7 +41,7 @@ The site uses Astro's content collections to manage different content types:
 - **slides** (`src/content/slides/`): JSON files for presentation/talk metadata
 - **other** (`src/content/other/`): Additional media items
 - **jobs** (`src/content/jobs/`): JSON files for job history, one file per company. The file name becomes the URL (`/biography/<id>/`)
-- **lives** (`src/content/lives/`): JSON files for concerts attended, one file per concert. The file name is the first date (`YYYY-MM-DD.json`, with `-2` for a second concert on the same day). `needsCheck: true` marks an unverified title. `logo` points to a file in `src/assets/logos/` and replaces the lettering on the jacket; record its source and license in the README there
+- **lives** (`src/content/lives/`): JSON files for concerts attended, one file per concert. The file name is the first date (`YYYY-MM-DD.json`, with `-2` for a second concert on the same day). `needsCheck: true` marks an unverified title. `logo` points to a file in `src/assets/logos/` and replaces the lettering on the jacket; record its source and license in the README there. `photo` points to a photo in `src/assets/lives/` taken at the venue and takes precedence over `logo`; strip its metadata (location) before committing
 
 All collections are defined with Zod schemas in `src/content.config.ts`.
 

@@ -122,6 +122,8 @@ const lives = defineCollection({
         venue: z.string().optional(),
         // 公演か出演者のロゴ。あればジャケットの文字の代わりに載せる
         logo: image().optional(),
+        // 会場で撮った写真。正方形に切り抜いて、ロゴや文字の代わりに載せる
+        photo: image().optional(),
         // 公演名をまだ確かめていない印。公演名はそのまま表示する
         needsCheck: z.boolean().default(false),
       })
