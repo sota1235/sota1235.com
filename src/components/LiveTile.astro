@@ -10,9 +10,11 @@ import {
 type Props = {
   live: Live
   count: number
+  /** 開いてすぐ見える位置にあるか。写真を待たずに読み込む */
+  eager?: boolean
 }
 
-const { live, count } = Astro.props
+const { live, count, eager = false } = Astro.props
 const { dates, kind, title, venue } = live.data
 
 const artists = artistNames(live)
@@ -20,7 +22,7 @@ const artists = artistNames(live)
 
 <li class="min-w-0 text-ink view-list:grid view-list:grid-cols-[--spacing(12)_minmax(0,1fr)_auto] view-list:items-center view-list:gap-x-3 view-list:border-b view-list:border-line view-list:py-2.5 md:view-list:grid-cols-[--spacing(14)_minmax(0,2fr)_minmax(0,1fr)_--spacing(32)] md:view-list:gap-x-5">
   <div class="view-list:row-span-2 md:view-list:row-span-1">
-    <LiveJacket live={live} count={count} />
+    <LiveJacket live={live} count={count} eager={eager} />
   </div>
   <p class="mt-3 text-xs leading-5 md:mt-4 md:text-[13px] view-list:order-1 view-list:mt-0 view-list:self-start view-list:text-right md:view-list:order-last md:view-list:col-start-4 md:view-list:self-center">
     {formatLiveDates(dates)}

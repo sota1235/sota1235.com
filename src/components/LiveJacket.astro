@@ -7,9 +7,11 @@ type Props = {
   live: Live
   /** 同じ名前の何回目の公演か。色を変えるために使う */
   count: number
+  /** 開いてすぐ見える位置にあるか。写真を待たずに読み込む */
+  eager?: boolean
 }
 
-const { live, count } = Astro.props
+const { live, count, eager = false } = Astro.props
 
 const { layout, lines, seed, fontSize } = layoutJacket(jacketText(live))
 
@@ -41,6 +43,10 @@ const layouts = {
 }
 const { logo, photo } = live.data
 
+// 横長の写真は左右を切り抜くので、マスの幅より少し大きく見積もる
+const photoSizes =
+  '(min-width: 1288px) 340px, (min-width: 1024px) 28vw, (min-width: 768px) 38vw, 60vw'
+
 const color = () => {
   if (photo) return
   if (logo) return 'border border-line bg-jacket-white text-jacket-ink'
@@ -61,7 +67,8 @@ const color = () => {
       src={photo}
       alt=""
       widths={[320, 640]}
-      sizes="(min-width: 768px) 25vw, 50vw"
+      sizes={photoSizes}
+      loading={eager ? 'eager' : 'lazy'}
       class="size-full object-cover"
     />
   ) : (

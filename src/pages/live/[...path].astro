@@ -68,8 +68,8 @@ const title = ['LIVE', kind && liveKinds[kind], page > 1 && `${page}ページ目
   </div>
   <LiveKindNav current={kind} />
   <ul class="grid grid-cols-2 gap-x-5 gap-y-9 md:grid-cols-3 md:gap-x-10 md:gap-y-14 lg:grid-cols-4 view-list:block">
-    {items.map(({ live, count }) => (
-      <LiveTile live={live} count={count} />
+    {items.map(({ live, count }, index) => (
+      <LiveTile live={live} count={count} eager={index < 4} />
     ))}
   </ul>
   <Pagination
