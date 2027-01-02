@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets'
 import { PADDING, jacketText, layoutJacket } from '../utils/jacket'
 import { formatShortLiveDates, type Live } from '../utils/lives'
 
@@ -6,9 +7,11 @@ type Props = {
   live: Live
   /** 同じ名前の何回目の公演か。色を変えるために使う */
   count: number
+  /** 開いてすぐ見える位置にあるか。写真を待たずに読み込む */
+  eager?: boolean
 }
 
-const { live, count } = Astro.props
+const { live, count, eager = false } = Astro.props
 
 const { layout, lines, seed, fontSize } = layoutJacket(jacketText(live))
 
@@ -38,44 +41,65 @@ const layouts = {
     date: 'bottom-(--pad) left-(--pad)',
   },
 }
-const { logo } = live.data
+const { logo, photo } = live.data
+
+// 横長の写真は左右を切り抜くので、マスの幅より少し大きく見積もる
+const photoSizes =
+  '(min-width: 1288px) 340px, (min-width: 1024px) 28vw, (min-width: 768px) 38vw, 60vw'
+
+const color = () => {
+  if (photo) return
+  if (logo) return 'border border-line bg-jacket-white text-jacket-ink'
+  return colors[(seed + count) % colors.length]
+}
 ---
 
 <div
   aria-hidden="true"
   class:list={[
     '@container relative aspect-square overflow-hidden font-bold',
-    logo
-      ? 'border border-line bg-jacket-white text-jacket-ink'
-      : colors[(seed + count) % colors.length],
+    color(),
   ]}
   style={`--pad: ${PADDING}cqw`}
 >
-  {logo ? (
-    <img
-      src={logo.src}
+  {photo ? (
+    <Image
+      src={photo}
       alt=""
-      width={logo.width}
-      height={logo.height}
-      loading="lazy"
-      class="absolute top-[14cqw] left-[12cqw] h-[64cqw] w-[76cqw] object-contain"
+      widths={[320, 640]}
+      sizes={photoSizes}
+      loading={eager ? 'eager' : 'lazy'}
+      class="size-full object-cover"
     />
   ) : (
-    <p
-      class:list={['absolute whitespace-nowrap', layouts[layout].text]}
-      style={`font-size: ${fontSize.toFixed(2)}cqw`}
-    >
-      {lines.map((line) => (
-        <span class="block">{line}</span>
-      ))}
-    </p>
+    <>
+      {logo ? (
+        <img
+          src={logo.src}
+          alt=""
+          width={logo.width}
+          height={logo.height}
+          loading="lazy"
+          class="absolute top-[14cqw] left-[12cqw] h-[64cqw] w-[76cqw] object-contain"
+        />
+      ) : (
+        <p
+          class:list={['absolute whitespace-nowrap', layouts[layout].text]}
+          style={`font-size: ${fontSize.toFixed(2)}cqw`}
+        >
+          {lines.map((line) => (
+            <span class="block">{line}</span>
+          ))}
+        </p>
+      )}
+      <p
+        class:list={[
+          'absolute text-[max(10px,7cqw)] leading-none tracking-[0.08em] view-list:hidden',
+          logo ? 'bottom-(--pad) left-(--pad)' : layouts[layout].date,
+        ]}
+      >
+        {formatShortLiveDates(live.data.dates)}
+      </p>
+    </>
   )}
-  <p
-    class:list={[
-      'absolute text-[max(10px,7cqw)] leading-none tracking-[0.08em] view-list:hidden',
-      logo ? 'bottom-(--pad) left-(--pad)' : layouts[layout].date,
-    ]}
-  >
-    {formatShortLiveDates(live.data.dates)}
-  </p>
 </div>
